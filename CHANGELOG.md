@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file.
 
 ## Release notes
 
+## [1.1.1] - 2026-11-28
+
+The dead-code check no longer fails the build over unused TypeScript types; those findings are reported as warnings instead. Stale Fallow config for the Worker entry file and generated Worker type definitions was removed.
+
 ## [1.1.0] - 2026-11-28
 
 Accessibility, crisis usability, and mobile polish across the site.
@@ -1857,6 +1861,7 @@ Co-authored-by: factory-droid[bot] <138933559+factory-droid[bot]@users.noreply.g
 
 ### Chores
 
+- Fix Fallow dead-code CI failures (v1.1.1) (#181)
 - Update fallow regression baseline [skip ci]
 - Migrate to pnpm v11
 - Remove Google Analytics, simplify cookie notice
@@ -1874,6 +1879,7 @@ Co-authored-by: factory-droid[bot] <138933559+factory-droid[bot]@users.noreply.g
 
 ### Documentation
 
+- Update changelog [skip ci]
 - Update changelog [skip ci]
 - Update changelog [skip ci]
 - Update changelog [skip ci]
