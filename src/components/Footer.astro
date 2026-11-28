@@ -8,7 +8,7 @@ import { APP_VERSION, RELEASE_NOTES_URL } from "@/lib/version";
     <!-- Top section with wordmark and tagline -->
     <div class="flex flex-col sm:flex-row justify-between items-center mb-6 sm:mb-10 gap-4">
       <div>
-        <h2 class="font-serif text-xl sm:text-2xl font-bold text-foreground">ProtectMyMobile</h2>
+        <p class="font-serif text-xl sm:text-2xl font-bold text-foreground">ProtectMyMobile</p>
         <p class="text-muted-foreground text-xs sm:text-sm uppercase tracking-[0.12em] font-semibold">Track the theft. Protect your phone.</p>
       </div>
       <div class="flex items-center gap-2 sm:gap-3">
@@ -17,7 +17,7 @@ import { APP_VERSION, RELEASE_NOTES_URL } from "@/lib/version";
           href="https://ko-fi.com/antoniojasmith"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center px-3 sm:px-4 py-2 border-2 border-foreground text-foreground font-bold uppercase tracking-wide hover:bg-foreground hover:text-background transition-colors text-xs sm:text-sm rounded-lg"
+          class="inline-flex items-center min-h-11 px-3 sm:px-4 py-2 border-2 border-foreground text-foreground font-bold uppercase tracking-wide hover:bg-foreground hover:text-background transition-colors text-xs sm:text-sm rounded-lg"
         >
           Buy me a coffee
         </a>
@@ -27,38 +27,38 @@ import { APP_VERSION, RELEASE_NOTES_URL } from "@/lib/version";
     <!-- Main footer content grid -->
     <nav class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 md:gap-8 py-6 sm:py-8 border-t border-b border-border" aria-label="Footer navigation">
       <div>
-        <h4 class="font-bold text-base md:text-lg mb-3 flex items-center text-foreground">
-          <Shield className="mr-2 size-4 md:size-5 text-primary" />
+        <h2 class="footer-heading mb-2 flex items-center text-foreground">
+          <Shield className="mr-2 size-4 md:size-5 text-primary" aria-hidden="true" />
           Protection
-        </h4>
-        <ul class="space-y-2 md:space-y-3">
+        </h2>
+        <ul class="space-y-0.5">
           <li>
-            <a href="/prevention" class="text-muted-foreground hover:text-foreground transition-colors duration-200 flex items-center text-sm md:text-base">
-              <ChevronRight className="size-3 md:size-4 mr-1 text-primary" />
+            <a href="/prevention" class="min-h-11 py-2 text-muted-foreground hover:text-foreground transition-colors duration-200 flex items-center text-sm md:text-base">
+              <ChevronRight className="size-3 md:size-4 mr-1 text-primary shrink-0" aria-hidden="true" />
               Prevention Guide
             </a>
           </li>
           <li>
-            <a href="/guides/charger-photo-alert" class="text-muted-foreground hover:text-foreground transition-colors duration-200 flex items-center text-sm md:text-base">
-              <ChevronRight className="size-3 md:size-4 mr-1 text-primary" />
+            <a href="/guides/charger-photo-alert" class="min-h-11 py-2 text-muted-foreground hover:text-foreground transition-colors duration-200 flex items-center text-sm md:text-base">
+              <ChevronRight className="size-3 md:size-4 mr-1 text-primary shrink-0" aria-hidden="true" />
               Charger photo alert
             </a>
           </li>
           <li>
-            <a href="/emergency" class="text-muted-foreground hover:text-foreground transition-colors duration-200 flex items-center text-sm md:text-base">
-              <ChevronRight className="size-3 md:size-4 mr-1 text-primary" />
+            <a href="/emergency" class="min-h-11 py-2 text-muted-foreground hover:text-foreground transition-colors duration-200 flex items-center text-sm md:text-base">
+              <ChevronRight className="size-3 md:size-4 mr-1 text-primary shrink-0" aria-hidden="true" />
               Emergency Actions
             </a>
           </li>
           <li>
-            <a href="/security-checkup" class="text-muted-foreground hover:text-foreground transition-colors duration-200 flex items-center text-sm md:text-base">
-              <ChevronRight className="size-3 md:size-4 mr-1 text-primary" />
+            <a href="/security-checkup" class="min-h-11 py-2 text-muted-foreground hover:text-foreground transition-colors duration-200 flex items-center text-sm md:text-base">
+              <ChevronRight className="size-3 md:size-4 mr-1 text-primary shrink-0" aria-hidden="true" />
               Security Checkup
             </a>
           </li>
           <li>
-            <a href="/products" class="text-muted-foreground hover:text-foreground transition-colors duration-200 flex items-center text-sm md:text-base">
-              <ChevronRight className="size-3 md:size-4 mr-1 text-primary" />
+            <a href="/products" class="min-h-11 py-2 text-muted-foreground hover:text-foreground transition-colors duration-200 flex items-center text-sm md:text-base">
+              <ChevronRight className="size-3 md:size-4 mr-1 text-primary shrink-0" aria-hidden="true" />
               Product Recommendations
             </a>
           </li>
@@ -66,71 +66,77 @@ import { APP_VERSION, RELEASE_NOTES_URL } from "@/lib/version";
       </div>
       
       <div>
-        <h4 class="font-bold text-base md:text-lg mb-3 flex items-center text-foreground">
-          <Smartphone className="mr-2 size-4 md:size-5 text-primary" />
+        <h2 class="footer-heading mb-2 flex items-center text-foreground">
+          <Smartphone className="mr-2 size-4 md:size-5 text-primary" aria-hidden="true" />
           Directories
-        </h4>
-        <ul class="space-y-2 md:space-y-3">
+        </h2>
+        <ul class="space-y-0.5">
           <li>
-            <a href="/banks" class="text-muted-foreground hover:text-foreground transition-colors duration-200 flex items-center text-sm md:text-base">
-              <ChevronRight className="size-3 md:size-4 mr-1 text-primary" />
+            <a href="/banks" class="min-h-11 py-2 text-muted-foreground hover:text-foreground transition-colors duration-200 flex items-center text-sm md:text-base">
+              <ChevronRight className="size-3 md:size-4 mr-1 text-primary shrink-0" aria-hidden="true" />
               Bank Directory
             </a>
           </li>
           <li>
-            <a href="/mobile-providers" class="text-muted-foreground hover:text-foreground transition-colors duration-200 flex items-center text-sm md:text-base">
-              <ChevronRight className="size-3 md:size-4 mr-1 text-primary" />
+            <a href="/mobile-providers" class="min-h-11 py-2 text-muted-foreground hover:text-foreground transition-colors duration-200 flex items-center text-sm md:text-base">
+              <ChevronRight className="size-3 md:size-4 mr-1 text-primary shrink-0" aria-hidden="true" />
               Mobile Providers
             </a>
           </li>
           <li>
-            <a href="/statistics" class="text-muted-foreground hover:text-foreground transition-colors duration-200 flex items-center text-sm md:text-base">
-              <ChevronRight className="size-3 md:size-4 mr-1 text-primary" />
+            <a href="/statistics" class="min-h-11 py-2 text-muted-foreground hover:text-foreground transition-colors duration-200 flex items-center text-sm md:text-base">
+              <ChevronRight className="size-3 md:size-4 mr-1 text-primary shrink-0" aria-hidden="true" />
               Statistics
+            </a>
+          </li>
+          <li>
+            <a href="/theft-map" class="min-h-11 py-2 text-muted-foreground hover:text-foreground transition-colors duration-200 flex items-center text-sm md:text-base">
+              <ChevronRight className="size-3 md:size-4 mr-1 text-primary shrink-0" aria-hidden="true" />
+              Theft Map
             </a>
           </li>
         </ul>
       </div>
       
       <div>
-        <h4 class="font-bold text-base md:text-lg mb-3 flex items-center text-foreground">
-          <Heart className="mr-2 size-4 md:size-5 text-primary" />
+        <h2 class="footer-heading mb-2 flex items-center text-foreground">
+          <Heart className="mr-2 size-4 md:size-5 text-primary" aria-hidden="true" />
           Resources
-        </h4>
-        <ul class="space-y-2 md:space-y-3">
+        </h2>
+        <ul class="space-y-0.5">
           <li>
-            <a href="/the-problem" class="text-muted-foreground hover:text-foreground transition-colors duration-200 flex items-center text-sm md:text-base">
-              <ChevronRight className="size-3 md:size-4 mr-1 text-primary" />
+            <a href="/the-problem" class="min-h-11 py-2 text-muted-foreground hover:text-foreground transition-colors duration-200 flex items-center text-sm md:text-base">
+              <ChevronRight className="size-3 md:size-4 mr-1 text-primary shrink-0" aria-hidden="true" />
               The Problem
             </a>
           </li>
           <li>
-            <a href="/news?category=safety_slides" class="text-muted-foreground hover:text-foreground transition-colors duration-200 flex items-center text-sm md:text-base">
-              <ChevronRight className="size-3 md:size-4 mr-1 text-primary" />
+            <a href="/news?category=safety_slides" class="min-h-11 py-2 text-muted-foreground hover:text-foreground transition-colors duration-200 flex items-center text-sm md:text-base">
+              <ChevronRight className="size-3 md:size-4 mr-1 text-primary shrink-0" aria-hidden="true" />
               Safety slides
             </a>
           </li>
           <li>
-            <a href="/resources" class="text-muted-foreground hover:text-foreground transition-colors duration-200 flex items-center text-sm md:text-base">
-              <ChevronRight className="size-3 md:size-4 mr-1 text-primary" />
+            <a href="/resources" class="min-h-11 py-2 text-muted-foreground hover:text-foreground transition-colors duration-200 flex items-center text-sm md:text-base">
+              <ChevronRight className="size-3 md:size-4 mr-1 text-primary shrink-0" aria-hidden="true" />
               All Resources
             </a>
           </li>
           <li>
-            <a href="/news" class="text-muted-foreground hover:text-foreground transition-colors duration-200 flex items-center text-sm md:text-base">
-              <ChevronRight className="size-3 md:size-4 mr-1 text-primary" />
+            <a href="/news" class="min-h-11 py-2 text-muted-foreground hover:text-foreground transition-colors duration-200 flex items-center text-sm md:text-base">
+              <ChevronRight className="size-3 md:size-4 mr-1 text-primary shrink-0" aria-hidden="true" />
               Latest News
             </a>
           </li>
           <li>
-            <a href="/community-experiences" class="text-muted-foreground hover:text-foreground transition-colors duration-200 flex items-center text-sm md:text-base">
-              <ChevronRight className="size-3 md:size-4 mr-1 text-primary" />
+            <a href="/community-experiences" class="min-h-11 py-2 text-muted-foreground hover:text-foreground transition-colors duration-200 flex items-center text-sm md:text-base">
+              <ChevronRight className="size-3 md:size-4 mr-1 text-primary shrink-0" aria-hidden="true" />
               Community Experiences
             </a>
           </li>
           <li>
-            <a href="/community-experiences#share" class="text-primary bg-primary-subtle hover:bg-primary-muted transition-colors duration-200 flex items-center text-sm md:text-base rounded-lg px-2 py-1 -ml-2">
-              <ChevronRight className="size-3 md:size-4 mr-1" />
+            <a href="/community-experiences#share" class="min-h-11 text-primary bg-primary-subtle hover:bg-primary-muted transition-colors duration-200 flex items-center text-sm md:text-base rounded-lg px-2 py-2 -ml-2">
+              <ChevronRight className="size-3 md:size-4 mr-1 shrink-0" aria-hidden="true" />
               Share Your Experience
             </a>
           </li>
@@ -138,44 +144,44 @@ import { APP_VERSION, RELEASE_NOTES_URL } from "@/lib/version";
       </div>
       
       <div>
-        <h4 class="font-bold text-base md:text-lg mb-3 flex items-center text-foreground">
-          <Mail className="mr-2 size-4 md:size-5 text-primary" />
+        <h2 class="footer-heading mb-2 flex items-center text-foreground">
+          <Mail className="mr-2 size-4 md:size-5 text-primary" aria-hidden="true" />
           Contact
-        </h4>
-        <ul class="space-y-2 md:space-y-3">
+        </h2>
+        <ul class="space-y-0.5">
           <li>
-            <a href="/press" class="text-muted-foreground hover:text-foreground transition-colors duration-200 flex items-center text-sm md:text-base">
-              <ChevronRight className="size-3 md:size-4 mr-1 text-primary" />
+            <a href="/press" class="min-h-11 py-2 text-muted-foreground hover:text-foreground transition-colors duration-200 flex items-center text-sm md:text-base">
+              <ChevronRight className="size-3 md:size-4 mr-1 text-primary shrink-0" aria-hidden="true" />
               Press
             </a>
           </li>
           <li>
-            <a href="/about" class="text-muted-foreground hover:text-foreground transition-colors duration-200 flex items-center text-sm md:text-base">
-              <ChevronRight className="size-3 md:size-4 mr-1 text-primary" />
+            <a href="/about" class="min-h-11 py-2 text-muted-foreground hover:text-foreground transition-colors duration-200 flex items-center text-sm md:text-base">
+              <ChevronRight className="size-3 md:size-4 mr-1 text-primary shrink-0" aria-hidden="true" />
               About
             </a>
           </li>
           <li>
-            <a href="/methodology" class="text-muted-foreground hover:text-foreground transition-colors duration-200 flex items-center text-sm md:text-base">
-              <ChevronRight className="size-3 md:size-4 mr-1 text-primary" />
+            <a href="/methodology" class="min-h-11 py-2 text-muted-foreground hover:text-foreground transition-colors duration-200 flex items-center text-sm md:text-base">
+              <ChevronRight className="size-3 md:size-4 mr-1 text-primary shrink-0" aria-hidden="true" />
               Methodology
             </a>
           </li>
           <li>
-            <a href="/contact-us" class="text-muted-foreground hover:text-foreground transition-colors duration-200 flex items-center text-sm md:text-base">
-              <ChevronRight className="size-3 md:size-4 mr-1 text-primary" />
+            <a href="/contact-us" class="min-h-11 py-2 text-muted-foreground hover:text-foreground transition-colors duration-200 flex items-center text-sm md:text-base">
+              <ChevronRight className="size-3 md:size-4 mr-1 text-primary shrink-0" aria-hidden="true" />
               Contact Us
             </a>
           </li>
           <li>
-            <a href="/privacy" class="text-muted-foreground hover:text-foreground transition-colors duration-200 flex items-center text-sm md:text-base">
-              <ChevronRight className="size-3 md:size-4 mr-1 text-primary" />
+            <a href="/privacy" class="min-h-11 py-2 text-muted-foreground hover:text-foreground transition-colors duration-200 flex items-center text-sm md:text-base">
+              <ChevronRight className="size-3 md:size-4 mr-1 text-primary shrink-0" aria-hidden="true" />
               Privacy Policy
             </a>
           </li>
           <li>
-            <a href="/terms" class="text-muted-foreground hover:text-foreground transition-colors duration-200 flex items-center text-sm md:text-base">
-              <ChevronRight className="size-3 md:size-4 mr-1 text-primary" />
+            <a href="/terms" class="min-h-11 py-2 text-muted-foreground hover:text-foreground transition-colors duration-200 flex items-center text-sm md:text-base">
+              <ChevronRight className="size-3 md:size-4 mr-1 text-primary shrink-0" aria-hidden="true" />
               Terms of Service
             </a>
           </li>
@@ -191,7 +197,7 @@ import { APP_VERSION, RELEASE_NOTES_URL } from "@/lib/version";
         href={RELEASE_NOTES_URL}
         target="_blank"
         rel="noopener noreferrer"
-        class="hover:text-foreground underline-offset-4 hover:underline transition-colors"
+        class="inline-flex items-center min-h-11 px-2 hover:text-foreground underline-offset-4 hover:underline transition-colors"
         title="View release notes"
       >
         v{APP_VERSION}
@@ -199,3 +205,18 @@ import { APP_VERSION, RELEASE_NOTES_URL } from "@/lib/version";
     </div>
   </div>
 </footer>
+
+<style>
+  .footer-heading {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.5;
+    font-weight: 700;
+  }
+
+  @media (width >= 768px) {
+    .footer-heading {
+      font-size: 1.125rem;
+    }
+  }
+</style>

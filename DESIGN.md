@@ -647,3 +647,11 @@ All motion serves a purpose: guiding attention, confirming interactions, or redu
 - **Don't** use gradients for primary buttons. Solid colours are more accessible and load faster.
 - **Don't** use more than two font weights on the same screen. Stick to 400 + 500/700.
 - **Don't** mix radius scales arbitrarily — buttons/CTAs use `rounded-xl`, inputs `rounded-md`, cards `rounded-xl`, pills `rounded-full`.
+
+## UI/UX & accessibility (v1.1.0)
+
+- **Focus rings:** Global `*:focus-visible` uses `var(--color-ring)` so keyboard focus remains clearly visible on both warm-paper surfaces and inverted `bg-foreground` sections.
+- **Sticky layout & overflow:** `html` and `body` use `overflow-x: clip` (rather than `hidden`) so sticky headers remain pinned while scrolling.
+- **Dark-mode semantic tokens:** `.dark` overrides `--color-warning` (`#f5b95b`) and `--color-success` (`#7bd1a6`) alongside their `-subtle` backgrounds to maintain WCAG 2.2 AA contrast.
+- **Crisis navigation & touch targets:** The mobile header emergency button carries a visible `Stolen?` label (`min-h-11`), `.touch-target` enforces `44px` unconditionally, and the mobile floating emergency button is omitted on `/emergency` and marked `inert` while hidden off-screen.
+- **Print & reduced motion:** Scroll-revealed sections (`.animate-on-scroll`, `.animate-on-scroll-scale`) remain visible (`opacity: 1`) when printing or when `prefers-reduced-motion: reduce` is active.

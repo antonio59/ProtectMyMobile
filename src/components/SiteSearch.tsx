@@ -24,6 +24,7 @@ const searchData: SearchResult[] = [
 
   // Information
   { title: 'Statistics', description: 'UK phone theft data and trends', href: '/statistics', category: 'Data', icon: BarChart3 },
+  { title: 'Theft Map', description: 'Interactive UK phone theft map and community reports', href: '/theft-map', category: 'Data', icon: MapPin },
   { title: 'The Problem', description: 'Understanding the phone theft epidemic', href: '/the-problem', category: 'Information', icon: AlertTriangle },
   { title: 'News', description: 'Latest phone theft news and updates', href: '/news', category: 'Information', icon: Newspaper },
 
@@ -62,7 +63,7 @@ const searchData: SearchResult[] = [
 const categoryColors: Record<string, string> = {
   'Emergency': 'bg-destructive-muted text-destructive-hover',
   'Prevention': 'bg-neutral-100 text-foreground',
-  'Data': 'bg-primary text-primary',
+  'Data': 'bg-primary-muted text-primary',
   'Information': 'bg-primary-muted text-primary-hover',
   'Directory': 'bg-neutral-100 text-foreground',
   'Locations': 'bg-neutral-100 text-foreground',
@@ -70,44 +71,75 @@ const categoryColors: Record<string, string> = {
   'About': 'bg-neutral-100 text-neutral-700',
 };
 
-export default function SiteSearch() {
-  const [isOpen, setIsOpen] = useState(false);
+interface SiteSearchProps {
+  isOpen?: boolean;
+  onOpen?: () => void;
+  onClose?: () => void;
+  returnFocusRef?: React.RefObject<HTMLElement | null>;
+}
+
+export default function SiteSearch({
+  isOpen: controlledOpen,
+  onOpen,
+  onClose,
+  returnFocusRef,
+}: SiteSearchProps = {}) {
+  const [internalOpen, setInternalOpen] = useState(false);
+  const isControlled = controlledOpen !== undefined;
+  const isOpen = isControlled ? controlledOpen : internalOpen;
+
+  const openModal = useCallback(() => {
+    if (isControlled) onOpen?.();
+    else setInternalOpen(true);
+  }, [isControlled, onOpen]);
+
+  const closeModal = useCallback(() => {
+    if (isControlled) onClose?.();
+    else setInternalOpen(false);
+  }, [isControlled, onClose]);
+
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<SearchResult[]>([]);
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const modalRef = useRef<HTMLDivElement>(null);
   const triggerButtonRef = useRef<HTMLButtonElement>(null);
+  const wasOpenRef = useRef(false);
 
   // Handle keyboard shortcut (Cmd/Ctrl + K)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        setIsOpen(true);
-      }
-      if (e.key === 'Escape') {
-        setIsOpen(false);
+        openModal();
+      } else if (e.key === 'Escape' && isOpen) {
+        closeModal();
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
+  }, [isOpen, openModal, closeModal]);
 
-  // Focus input when modal opens; restore focus on close
+  // Focus input when modal opens; restore focus only when transitioning open -> closed
   useEffect(() => {
     if (isOpen) {
+      wasOpenRef.current = true;
       document.body.style.overflow = 'hidden';
-      setTimeout(() => inputRef.current?.focus(), 50);
-    } else {
-      document.body.style.overflow = '';
-      triggerButtonRef.current?.focus();
+      const timer = setTimeout(() => inputRef.current?.focus(), 50);
+      return () => {
+        clearTimeout(timer);
+        document.body.style.overflow = '';
+      };
     }
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [isOpen]);
+
+    document.body.style.overflow = '';
+    if (wasOpenRef.current) {
+      wasOpenRef.current = false;
+      (returnFocusRef?.current ?? triggerButtonRef.current)?.focus();
+    }
+    return undefined;
+  }, [isOpen, returnFocusRef]);
 
   // Filter results
   useEffect(() => {
@@ -194,36 +226,42 @@ export default function SiteSearch() {
 
   return (
     <>
-      {/* Desktop Search Trigger */}
-      <button
-        ref={triggerButtonRef}
-        onClick={() => setIsOpen(true)}
-        className="hidden md:flex items-center gap-2 px-3 py-2 bg-neutral-100 hover:bg-neutral-200 rounded-lg text-muted-foreground transition-colors text-sm"
-        aria-label="Open search (Cmd+K)"
-      >
-        <Search className="size-4" />
-        <span className="hidden lg:inline">Search...</span>
-        <kbd className="hidden lg:inline-flex items-center gap-1 px-1.5 py-0.5 bg-card rounded text-xs font-medium border border-border">
-          <Command className="size-3" />
-          <span>K</span>
-        </kbd>
-      </button>
+      {!isControlled && (
+        <>
+          {/* Desktop Search Trigger */}
+          <button
+            ref={triggerButtonRef}
+            type="button"
+            onClick={openModal}
+            className="hidden md:flex items-center gap-2 min-h-11 px-3 py-2 bg-neutral-100 hover:bg-neutral-200 rounded-lg text-muted-foreground transition-colors text-sm"
+            aria-label="Open search (Cmd+K)"
+          >
+            <Search className="size-4" aria-hidden="true" />
+            <span className="hidden lg:inline">Search...</span>
+            <kbd className="hidden lg:inline-flex items-center gap-1 px-1.5 py-0.5 bg-card rounded text-xs font-medium border border-border">
+              <Command className="size-3" aria-hidden="true" />
+              <span>K</span>
+            </kbd>
+          </button>
 
-      {/* Mobile Search Trigger */}
-      <button
-        onClick={() => setIsOpen(true)}
-        className="md:hidden size-11 flex items-center justify-center rounded-lg bg-neutral-100 hover:bg-neutral-200 text-muted-foreground transition-colors"
-        aria-label="Open search"
-      >
-        <Search className="size-5" />
-      </button>
+          {/* Mobile Search Trigger */}
+          <button
+            type="button"
+            onClick={openModal}
+            className="md:hidden size-11 flex items-center justify-center rounded-lg bg-neutral-100 hover:bg-neutral-200 text-muted-foreground transition-colors"
+            aria-label="Open search"
+          >
+            <Search className="size-5" aria-hidden="true" />
+          </button>
+        </>
+      )}
 
       {isOpen && (
         <>
           {/* Modal Backdrop */}
           <div
-            className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 transition-opacity duration-150 opacity-100"
-            onClick={() => setIsOpen(false)}
+            className="fixed inset-0 bg-black/50 backdrop-blur-sm z-[60] transition-opacity duration-150 opacity-100"
+            onClick={closeModal}
             aria-hidden="true"
           />
 
@@ -233,34 +271,39 @@ export default function SiteSearch() {
             role="dialog"
             aria-modal="true"
             aria-label="Site search"
-            className="fixed inset-x-4 top-20 md:inset-x-auto md:left-1/2 md:-translate-x-1/2 md:w-full md:max-w-2xl bg-card rounded-2xl shadow-2xl z-50 overflow-hidden flex flex-col max-h-[80vh] transition duration-150 opacity-100 scale-100 translate-y-0"
+            className="fixed inset-x-4 top-16 sm:top-20 md:inset-x-auto md:left-1/2 md:-translate-x-1/2 md:w-full md:max-w-2xl bg-card border border-border rounded-2xl shadow-2xl z-[70] overflow-hidden flex flex-col max-h-[80dvh] transition duration-150 opacity-100 scale-100 translate-y-0"
           >
             {/* Search Input */}
-            <div className="flex items-center gap-3 px-4 py-4 border-b border-border">
-              <Search className="size-5 text-muted-foreground flex-shrink-0" />
+            <div className="flex items-center gap-2 sm:gap-3 px-3 sm:px-4 py-3 border-b border-border">
+              <Search className="size-5 text-muted-foreground flex-shrink-0" aria-hidden="true" />
               <input
                 ref={inputRef}
-                type="text"
+                type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 onKeyDown={handleKeyDown}
                 placeholder="Search pages, guides, locations..."
-                className="flex-1 bg-transparent border-none outline-none text-base placeholder:text-muted-foreground"
+                aria-label="Search pages, guides, and locations"
+                className="flex-1 min-w-0 min-h-11 bg-transparent border-none text-base text-foreground placeholder:text-muted-foreground"
               />
               {query && (
                 <button
+                  type="button"
                   onClick={() => setQuery('')}
-                  className="p-2 rounded hover:bg-neutral-100 text-muted-foreground"
+                  className="size-11 flex items-center justify-center rounded-lg hover:bg-neutral-100 text-muted-foreground shrink-0"
                   aria-label="Clear search"
                 >
-                  <X className="size-4" />
+                  <X className="size-4" aria-hidden="true" />
                 </button>
               )}
               <button
-                onClick={() => setIsOpen(false)}
-                className="hidden md:block px-2 py-1 text-xs text-muted-foreground border border-border rounded"
+                type="button"
+                onClick={closeModal}
+                className="size-11 md:w-auto md:px-3 flex items-center justify-center rounded-lg bg-neutral-100 hover:bg-neutral-200 text-foreground border border-border shrink-0 text-xs font-semibold"
+                aria-label="Close search"
               >
-                ESC
+                <X className="size-5 md:hidden" aria-hidden="true" />
+                <span className="hidden md:inline">ESC</span>
               </button>
             </div>
 
@@ -298,7 +341,7 @@ export default function SiteSearch() {
                             <a
                               key={result.href}
                               href={result.href}
-                              onClick={() => setIsOpen(false)}
+                              onClick={closeModal}
                               className={`flex items-center gap-3 px-3 py-3 rounded-xl transition-colors ${
                                 globalIndex === selectedIndex
                                   ? 'bg-primary/10 text-primary'
