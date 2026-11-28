@@ -23,7 +23,8 @@ const banksData = await getBanks();
 
 // Map Convex data to match old format for minimal template changes
 const banks = banksData.map(bank => {
-  const staticBank = staticBanks.find(b => b.id === bank._id || b.name === bank.name);
+  const staticBank = staticBanks.find(b => b.name === bank.name);
+  const recordedHours = staticBank?.emergencyContact.available;
   return {
     id: bank._id,
     name: bank.name,
@@ -32,7 +33,7 @@ const banks = banksData.map(bank => {
     emergencyContact: {
       uk: bank.phone || 'In-app chat only',
       abroad: bank.fraudContact || null,
-      available: 'Available 24/7',
+      available: recordedHours,
     },
     website: bank.website,
     category: bank.category,
@@ -50,6 +51,7 @@ const banks = banksData.map(bank => {
 
 // Sort banks alphabetically
 const sortedBanks = [...banks].sort((a, b) => a.name.localeCompare(b.name));
+const hoursRecorded = sortedBanks.filter(bank => bank.emergencyContact.available).length;
 
 // Group by category for filtering
 const categories = {
@@ -76,7 +78,7 @@ const banksFaqSchema = {
       "name": "Are UK bank fraud lines open 24/7?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, all major UK banks operate 24/7 emergency fraud and lost/stolen card lines. Challenger and digital banks also provide 24/7 in-app support or dedicated emergency numbers. The directory lists the current emergency contact numbers for over 55 UK banks and building societies."
+        "text": "Not every line is open all night. This directory shows the hours recorded for each bank: some fraud and lost-card lines are 24/7, and others are limited to daytime or weekday hours. If a bank has no recorded hours, the entry leaves them out. Phone numbers are listed for the banks and building societies in the directory."
       }
     },
     {
@@ -128,8 +130,8 @@ const banksFaqSchema = {
             <div class="text-xs text-neutral-300">Banks Listed</div>
           </div>
           <div class="text-center">
-            <div class="text-2xl sm:text-3xl font-bold">24/7</div>
-            <div class="text-xs text-neutral-300">Emergency Lines</div>
+            <div class="text-2xl sm:text-3xl font-bold">{hoursRecorded}</div>
+            <div class="text-xs text-neutral-300">Hours recorded</div>
           </div>
           <div class="text-center">
             <div class="text-2xl sm:text-3xl font-bold">{categories.high_street.length}</div>
