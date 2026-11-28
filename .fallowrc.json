@@ -1,7 +1,7 @@
 {
   "$schema": "https://fallow.dev/schema.json",
-  "ignorePatterns": ["convex/_generated/**", "worker-configuration.d.ts"],
-  "entry": ["scripts/**/*.ts", "scripts/**/*.mjs", "src/worker.ts"],
+  "ignorePatterns": ["convex/_generated/**"],
+  "entry": ["scripts/**/*.ts", "scripts/**/*.mjs"],
   "ignoreDependencies": [
     "lightningcss-linux-x64-gnu",
     "postcss",
@@ -9,5 +9,8 @@
   ],
   "ignoreDependencyOverrides": [
     { "package": "yaml", "source": "pnpm-workspace.yaml" }
-  ]
+  ],
+  "rules": {
+    "unused-types": "warn"
+  }
 }

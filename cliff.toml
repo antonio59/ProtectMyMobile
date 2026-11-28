@@ -9,6 +9,10 @@ All notable changes to this project are documented in this file.
 
 ## Release notes
 
+## [1.1.1] - 2026-11-28
+
+The dead-code check no longer fails the build over unused TypeScript types; those findings are reported as warnings instead. Stale Fallow config for the Worker entry file and generated Worker type definitions was removed.
+
 ## [1.1.0] - 2026-11-28
 
 Accessibility, crisis usability, and mobile polish across the site.
