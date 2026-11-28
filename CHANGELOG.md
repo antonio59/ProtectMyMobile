@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file.
 
 ## Release notes
 
+## [1.0.2] - 2026-11-28
+
+City pages now use the same year-on-year figure as the statistics comparison. Westminster shows about a 26% fall (7,435 versus 10,085), in line with the police.uk paragraph. The separate Met figure for January–May 2026 is cited.
+
 ## [1.0.1] - 2026-11-28
 
 Bank and mobile provider directory entries now show the opening hours already recorded for that name. An entry with no recorded hours no longer says the line is open 24/7.
@@ -179,6 +183,33 @@ First recorded release of ProtectMyMobile — an independent UK mobile phone the
 
 ### Changes
 
+- Use the shared year-on-year figure on city pages (#177)
+
+* fix: use the shared year-on-year figure on city pages
+
+Location trends now come from formatYoY, so Westminster shows the
+same fall as 7,435 versus 10,085 and the other comparison tiles
+cannot drift. The January–May Met figure is cited.
+
+Co-authored-by: Antonio Smith <antonio59@users.noreply.github.com>
+
+* fix: keep formatYoY internal to the comparison dataset
+
+Location pages already read the shared figure through yoyChangeForSlug.
+
+Co-authored-by: Antonio Smith <antonio59@users.noreply.github.com>
+
+* fix: keep file-local types unexported
+
+Fallow now flags HotspotRisk, LondonHotspot, DiscoveryReport, and
+EnvLike. Each is only used in its own file.
+
+Co-authored-by: Antonio Smith <antonio59@users.noreply.github.com>
+
+---------
+
+Co-authored-by: Cursor Agent <cursoragent@cursor.com>
+Co-authored-by: Antonio Smith <antonio59@users.noreply.github.com>
 - Bump @typesafe-ai/sdk from 0.6.0 to 0.7.0 (#147)
 - Bump the dev-dependencies group across 1 directory with 2 updates (#175)
 - Bump tailwind-merge from 3.7.0 to 3.7.1 (#168)
@@ -1819,6 +1850,7 @@ Co-authored-by: factory-droid[bot] <138933559+factory-droid[bot]@users.noreply.g
 
 ### Documentation
 
+- Update changelog [skip ci]
 - Update changelog [skip ci]
 - Update changelog [skip ci]
 - Update changelog [skip ci]
