@@ -4,6 +4,24 @@ All notable changes to this project are documented in this file.
 
 ## Release notes
 
+## [1.1.0] - 2026-11-28
+
+Accessibility, crisis usability, and mobile polish across the site.
+
+### Emergency response & mobile navigation
+- Labelled the mobile header emergency button ("Stolen?") so people whose phone was just taken can spot the emergency guide in one tap.
+- Added quick-jump step links (Lock, Passwords, SIM, Police, Banks) and a direct tap-to-call 101 button to the emergency guide, along with clearer card borders and larger form controls.
+- Fixed the site search overlay so it opens cleanly above the sticky header, includes a clear Close button on mobile, no longer steals keyboard focus on page load, and indexes the Theft Map.
+- Improved the mobile navigation drawer so links no longer clip behind the footer on smaller screens, and hid the floating emergency button while already on the emergency page.
+
+### Readability, dark mode & accessibility
+- Fixed unreadable dark-mode text in news articles, community callouts, warning/success alerts, and Theft Map popups, and improved contrast on emergency banners and community stats.
+- Made keyboard focus rings clearly visible on dark and inverted sections, restored sticky header behaviour, and fixed print styles so scroll-revealed sections are no longer hidden when printing.
+- Raised tap targets across the homepage, footer, emergency guide, and prevention guide to meet 44px touch standards, and corrected heading hierarchy and ARIA labels across key pages.
+
+### Performance & visual stability
+- Reduced first-load serif font size by switching to the weight-only Newsreader variable font and added explicit image dimensions to the homepage hero and safety slide carousel to prevent layout shifts.
+
 ## [1.0.3] - 2026-11-28
 
 News judgments are sent without request compression. If a judgment fails, the importer still scores the story with keywords and writes one warning to the log.
@@ -188,6 +206,7 @@ First recorded release of ProtectMyMobile — an independent UK mobile phone the
 
 ### Changes
 
+- UI/UX and accessibility improvements from Neon review (v1.1.0) (#180)
 - Use the shared year-on-year figure on city pages (#177)
 
 * fix: use the shared year-on-year figure on city pages
@@ -1855,6 +1874,7 @@ Co-authored-by: factory-droid[bot] <138933559+factory-droid[bot]@users.noreply.g
 
 ### Documentation
 
+- Update changelog [skip ci]
 - Update changelog [skip ci]
 - Update changelog [skip ci]
 - Update changelog [skip ci]
