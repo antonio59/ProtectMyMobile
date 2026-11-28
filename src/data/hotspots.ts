@@ -11,9 +11,9 @@
  * (run `npx tsx scripts/verify-statistics.ts`).
  */
 
-export type HotspotRisk = 'Extreme' | 'Very High' | 'High';
+type HotspotRisk = 'Extreme' | 'Very High' | 'High';
 
-export interface LondonHotspot {
+interface LondonHotspot {
   /** Borough name as displayed. */
   borough: string;
   /** Recorded theft-from-the-person offences. */

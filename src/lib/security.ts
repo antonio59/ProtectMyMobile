@@ -6,7 +6,7 @@
 // bindings anyway.
 import { env as cfWorkerEnv } from "cloudflare:workers";
 
-export type EnvLike = Record<string, string | undefined>;
+type EnvLike = Record<string, string | undefined>;
 
 export function getEnv(locals: unknown): EnvLike {
   try {
