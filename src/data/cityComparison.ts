@@ -55,6 +55,13 @@ function formatYoY(current: number, previous: number): string {
   return `${pct > 0 ? '+' : ''}${pct.toFixed(1)}% YoY`;
 }
 
+/** Shared year-on-year label for a location page. Undefined when this dataset has no row. */
+export function yoyChangeForSlug(slug: string): string | undefined {
+  const entry = entries.find((e) => e.slug === slug);
+  if (!entry) return undefined;
+  return formatYoY(entry.thefts, entry.previousThefts);
+}
+
 /** Shape the /statistics template already renders. */
 export const cityComparison = entries.map((e) => ({
   city: e.city,

@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import HeaderMobile from '../components/HeaderMobile';
 import Footer from '../components/Footer.astro';
 import { londonHotspots, hotspotsSource, hotspotRank } from '../data/hotspots';
+import { yoyChangeForSlug } from '../data/cityComparison';
 import { MapPin, AlertTriangle, Shield, TrendingUp, ArrowRight, Phone, Building2, Train, Navigation, CheckCircle2 } from 'lucide-react';
 
 export const prerender = true;
@@ -55,7 +56,7 @@ export function getStaticPaths() {
       name: 'Westminster',
       fullName: 'City of Westminster, London',
       ...boroughData('Westminster'),
-      change: '-40.9% YoY',
+      change: yoyChangeForSlug('westminster'),
       hotspots: [
         { area: 'Oxford Street', description: 'Shopping district, heavy foot traffic', risk: 'Extreme' },
         { area: 'Piccadilly Circus', description: 'Tourist hub, busy intersections', risk: 'Extreme' },
@@ -80,7 +81,12 @@ export function getStaticPaths() {
       policePhone: '101',
       emergencyPhone: '999',
       reportingUrl: 'https://www.met.police.uk/ro/report/theft/',
-      description: 'Police.uk recorded 7,435 theft-from-the-person offences within roughly a mile of Charing Cross in the 12 months to June 2026, down 26% year on year. Westminster remains the UK\'s worst-affected area; the Met reports thefts in Westminster fell 45.8% in Jan-May 2026 vs the same months of 2025.',
+      description: 'Police.uk recorded 7,435 theft-from-the-person offences within roughly a mile of Charing Cross in the 12 months to June 2026, down 26% year on year. Westminster remains the UK\'s worst-affected area.',
+      citedClaim: {
+        text: 'The Met reports thefts in Westminster fell 45.8% in Jan-May 2026 vs the same months of 2025',
+        href: 'https://www.london-now.co.uk/news/26185263.apple-joins-met-police-help-slash-london-phone-thefts/',
+        source: 'London Now',
+      },
       residents: true
     },
     {
@@ -88,7 +94,7 @@ export function getStaticPaths() {
       name: 'Camden',
       fullName: 'London Borough of Camden',
       ...boroughData('Camden'),
-      change: '-28.7% YoY',
+      change: yoyChangeForSlug('camden'),
       hotspots: [
         { area: 'Camden Market', description: 'Markets, street vendors, heavy crowds', risk: 'Very High' },
         { area: 'Camden High Street', description: 'Shopping, restaurants, transport hub', risk: 'Very High' },
@@ -156,7 +162,7 @@ export function getStaticPaths() {
       fullName: 'Birmingham, West Midlands',
       thefts: 436,
       year: 'Jul 2025 - Jun 2026',
-      change: '-21.3% YoY',
+      change: yoyChangeForSlug('birmingham'),
       hotspots: [
         { area: 'City Centre', description: 'New Street, Bull Ring, Corporation Street', risk: 'Very High' },
         { area: 'Broad Street', description: 'Nightlife, bars, restaurants', risk: 'High' },
@@ -190,7 +196,7 @@ export function getStaticPaths() {
       fullName: 'Liverpool, Merseyside',
       thefts: 376,
       year: 'Jul 2025 - Jun 2026',
-      change: '-21.5% YoY',
+      change: yoyChangeForSlug('liverpool'),
       hotspots: [
         { area: 'City Centre', description: 'Church Street, Liverpool ONE shopping, Lime Street', risk: 'Very High' },
         { area: 'Concert Square', description: 'Nightlife hub, bars, late-night venues', risk: 'High' },
@@ -224,7 +230,7 @@ export function getStaticPaths() {
       fullName: 'Leeds, West Yorkshire',
       thefts: 528,
       year: 'Jul 2025 - Jun 2026',
-      change: '-11.9% YoY',
+      change: yoyChangeForSlug('leeds'),
       hotspots: [
         { area: 'City Centre', description: 'Briggate, Trinity Leeds, Commercial Street', risk: 'Very High' },
         { area: 'Headingley', description: 'Student area, bars, Otley Run pub crawl route', risk: 'High' },
@@ -326,7 +332,7 @@ export function getStaticPaths() {
       fullName: 'Bristol, South West England',
       thefts: 282,
       year: 'Jul 2025 - Jun 2026',
-      change: '+46.1% YoY',
+      change: yoyChangeForSlug('bristol'),
       hotspots: [
         { area: 'Broadmead', description: 'Cabot Circus shopping, city centre', risk: 'High' },
         { area: 'Harbourside', description: 'Waterfront bars, restaurants, tourist area', risk: 'High' },
@@ -360,7 +366,7 @@ export function getStaticPaths() {
       fullName: 'Brighton and Hove',
       thefts: 308,
       year: 'Jul 2025 - Jun 2026',
-      change: '-23.2% YoY',
+      change: yoyChangeForSlug('brighton'),
       hotspots: [
         { area: 'The Lanes', description: 'Narrow shopping streets, tourist crowds', risk: 'High' },
         { area: 'North Laine', description: 'Independent shops, busy pedestrian area', risk: 'High' },
@@ -393,7 +399,7 @@ export function getStaticPaths() {
       name: 'Tower Hamlets',
       fullName: 'London Borough of Tower Hamlets',
       ...boroughData('Tower Hamlets'),
-      change: '-18.4% YoY',
+      change: yoyChangeForSlug('tower-hamlets'),
       hotspots: [
         { area: 'Shoreditch', description: 'Nightlife, street art, Boxpark', risk: 'Extreme' },
         { area: 'Brick Lane', description: 'Restaurants, markets, weekend crowds', risk: 'Very High' },
@@ -426,7 +432,7 @@ export function getStaticPaths() {
       name: 'Hackney',
       fullName: 'London Borough of Hackney',
       ...boroughData('Hackney'),
-      change: '-1.8% YoY',
+      change: yoyChangeForSlug('hackney'),
       hotspots: [
         { area: 'Dalston', description: 'Nightlife, Dalston Junction, busy bars', risk: 'Very High' },
         { area: 'Hackney Central', description: 'Broadway Market, Mare Street', risk: 'High' },
@@ -589,6 +595,12 @@ const schema = [
         </div>
         <p class="text-background/70 text-sm md:text-base max-w-3xl mb-6">
           {location.description}
+          {'citedClaim' in location && location.citedClaim && (
+            <>
+              {' '}{location.citedClaim.text}{' '}
+              (<a href={location.citedClaim.href} class="underline" target="_blank" rel="noopener noreferrer">{location.citedClaim.source}</a>).
+            </>
+          )}
         </p>
 
         <!-- Key Stats -->

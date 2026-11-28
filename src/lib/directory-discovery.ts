@@ -8,7 +8,7 @@ import { readBodyCapped } from "./fetch";
 
 const BOT_UA = 'ProtectMyMobile/1.0 DirectoryBot';
 
-export interface DiscoveryReport {
+interface DiscoveryReport {
   banksChecked: number;
   societiesNew: number;
   societiesPending: number;
