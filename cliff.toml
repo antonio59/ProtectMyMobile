@@ -9,6 +9,10 @@ All notable changes to this project are documented in this file.
 
 ## Release notes
 
+## [1.0.1] - 2026-11-28
+
+Bank and mobile provider directory entries now show the opening hours already recorded for that name. An entry with no recorded hours no longer says the line is open 24/7.
+
 ## [1.0.0] - 2026-11-09
 
 First recorded release of ProtectMyMobile — an independent UK mobile phone theft prevention, statistics, and recovery resource.

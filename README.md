@@ -87,8 +87,8 @@ pnpm run design:export      # Export tokens to src/styles/design-tokens.json
 ### 🛡️ Prevention & Recovery Resources
 - **Security Checkup:** Interactive 12-question assessment with personalized recommendations
 - **Emergency Guide:** 5-step action plan for when your phone is stolen
-- **Bank Directory:** Emergency contact numbers for all UK banks
-- **Mobile Provider Directory:** Contact numbers for network providers to block SIMs
+- **Bank Directory:** Emergency contact numbers and recorded opening hours for UK banks
+- **Mobile Provider Directory:** Contact numbers and recorded opening hours for network providers to block SIMs
 - **Scenario Gallery:** Visual guides showing common theft methods and prevention strategies
 
 ### 🎨 UI/UX Improvements
