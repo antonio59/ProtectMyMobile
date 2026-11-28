@@ -39,7 +39,7 @@ const {
   website,
   phone = null,
   fallbackLabel = 'Online support only',
-  availability = 'Available 24/7',
+  availability,
   abroad = null,
   note = null,
   noteSummary = 'Before you call',
@@ -64,12 +64,16 @@ const telHref = phone ? `tel:${phone.replace(/\s+/g, '')}` : null;
     )}
   </div>
 
-  <div class="entry-meta">
-    <span>{availability}</span>
-    {abroad && (
-      <span class="entry-abroad">Abroad <a href={`tel:${abroad.replace(/\s+/g, '')}`}>{abroad}</a></span>
-    )}
-  </div>
+  {(availability || abroad) && (
+    <div class="entry-meta">
+      {availability && <span>{availability}</span>}
+      {abroad && (
+        <span class:list={['entry-abroad', { 'follows-hours': Boolean(availability) }]}>
+          Abroad <a href={`tel:${abroad.replace(/\s+/g, '')}`}>{abroad}</a>
+        </span>
+      )}
+    </div>
+  )}
 
   {telHref ? (
     <a class="entry-call" href={telHref} aria-label={`Call ${name} on ${phone}`}>
@@ -240,7 +244,7 @@ const telHref = phone ? `tel:${phone.replace(/\s+/g, '')}` : null;
     color: var(--color-muted-foreground);
   }
 
-  .entry-abroad::before {
+  .entry-abroad.follows-hours::before {
     content: '·';
     margin-right: 0.375rem;
   }

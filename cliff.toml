@@ -27,6 +27,18 @@ Accessibility, crisis usability, and mobile polish across the site.
 ### Performance & visual stability
 - Reduced first-load serif font size by switching to the weight-only Newsreader variable font and added explicit image dimensions to the homepage hero and safety slide carousel to prevent layout shifts.
 
+## [1.0.3] - 2026-11-28
+
+News judgments are sent without request compression. If a judgment fails, the importer still scores the story with keywords and writes one warning to the log.
+
+## [1.0.2] - 2026-11-28
+
+City pages now use the same year-on-year figure as the statistics comparison. Westminster shows about a 26% fall (7,435 versus 10,085), in line with the police.uk paragraph. The separate Met figure for January–May 2026 is cited.
+
+## [1.0.1] - 2026-11-28
+
+Bank and mobile provider directory entries now show the opening hours already recorded for that name. An entry with no recorded hours no longer says the line is open 24/7.
+
 ## [1.0.0] - 2026-11-09
 
 First recorded release of ProtectMyMobile — an independent UK mobile phone theft prevention, statistics, and recovery resource.

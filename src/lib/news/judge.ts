@@ -42,7 +42,15 @@ const CATEGORY_LABELS: ArticleCategory[] = [
 
 export function createJudge(apiKey?: string, opts?: { fetch?: Fetch }) {
   if (!apiKey) return null;
-  const client = new TypeSafeClient({ apiKey, logLevel: "warn", ...opts });
+  // SDK 0.7 zstd-compresses bodies over 1 KiB. These judgments are larger than
+  // that. Send them uncompressed so a compression failure cannot force the
+  // keyword fallback. The caller logs one warning when a judgment does fall back.
+  const client = new TypeSafeClient({
+    apiKey,
+    logLevel: "warn",
+    ...opts,
+    compression: false,
+  });
 
   async function judgeArticle(input: {
     title: string;

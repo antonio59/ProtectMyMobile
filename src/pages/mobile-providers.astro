@@ -23,7 +23,8 @@ const providersData = await getMobileProviders();
 
 // Map Convex data to match old format
 const mobileProviders = providersData.map(provider => {
-  const staticProvider = staticProviders.find(p => p.id === provider._id || p.name === provider.name);
+  const staticProvider = staticProviders.find(p => p.name === provider.name);
+  const recordedHours = staticProvider?.emergencyContact.available;
   return {
     id: provider._id,
     name: provider.name,
@@ -31,7 +32,7 @@ const mobileProviders = providersData.map(provider => {
     initial: provider.name.charAt(0).toUpperCase(),
     emergencyContact: {
       uk: provider.phone || 'Online only - web chat',
-      available: provider.phone ? 'Available 24/7' : 'Support via online account only',
+      available: recordedHours,
     },
     network: provider.network,
     website: provider.website,
