@@ -49,10 +49,17 @@ const entries: CityComparisonEntry[] = [
 ];
 
 /** "+12.3% YoY" / "-4.0% YoY" — computed, so the figure can never drift from the counts. */
-function formatYoY(current: number, previous: number): string {
+export function formatYoY(current: number, previous: number): string {
   if (previous <= 0) return 'n/a';
   const pct = ((current - previous) / previous) * 100;
   return `${pct > 0 ? '+' : ''}${pct.toFixed(1)}% YoY`;
+}
+
+/** Shared year-on-year label for a location page. Undefined when this dataset has no row. */
+export function yoyChangeForSlug(slug: string): string | undefined {
+  const entry = entries.find((e) => e.slug === slug);
+  if (!entry) return undefined;
+  return formatYoY(entry.thefts, entry.previousThefts);
 }
 
 /** Shape the /statistics template already renders. */
