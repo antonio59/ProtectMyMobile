@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file.
 
 ## Release notes
 
+## [1.0.1] - 2026-11-28
+
+Bank and mobile provider directory entries now show the opening hours already recorded for that name. An entry with no recorded hours no longer says the line is open 24/7.
+
 ## [1.0.0] - 2026-11-09
 
 First recorded release of ProtectMyMobile — an independent UK mobile phone theft prevention, statistics, and recovery resource.
@@ -36,6 +40,7 @@ First recorded release of ProtectMyMobile — an independent UK mobile phone the
 
 ### Bug Fixes
 
+- Show recorded opening hours in the directories (#176)
 - **security**: Bump astro to 7.4.13, fast-xml-parser to 5.12.1 and zod to 4.6.7 (#172)
 - **deps**: Update astro and fast-xml-parser to clear pnpm audit failures (#171)
 - Pin patched vite, zod 4, and fast-uri (#155)
@@ -1814,6 +1819,7 @@ Co-authored-by: factory-droid[bot] <138933559+factory-droid[bot]@users.noreply.g
 
 ### Documentation
 
+- Update changelog [skip ci]
 - Update changelog [skip ci]
 - Update changelog [skip ci]
 - Update changelog [skip ci]
