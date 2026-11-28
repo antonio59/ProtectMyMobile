@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file.
 
 ## Release notes
 
+## [1.0.3] - 2026-11-28
+
+News judgments are sent without request compression. If a judgment fails, the importer still scores the story with keywords and writes one warning to the log.
+
 ## [1.0.2] - 2026-11-28
 
 City pages now use the same year-on-year figure as the statistics comparison. Westminster shows about a 26% fall (7,435 versus 10,085), in line with the police.uk paragraph. The separate Met figure for January–May 2026 is cited.
@@ -44,6 +48,7 @@ First recorded release of ProtectMyMobile — an independent UK mobile phone the
 
 ### Bug Fixes
 
+- Send news judgments without zstd compression (#179)
 - Show recorded opening hours in the directories (#176)
 - **security**: Bump astro to 7.4.13, fast-xml-parser to 5.12.1 and zod to 4.6.7 (#172)
 - **deps**: Update astro and fast-xml-parser to clear pnpm audit failures (#171)
@@ -1850,6 +1855,7 @@ Co-authored-by: factory-droid[bot] <138933559+factory-droid[bot]@users.noreply.g
 
 ### Documentation
 
+- Update changelog [skip ci]
 - Update changelog [skip ci]
 - Update changelog [skip ci]
 - Update changelog [skip ci]
