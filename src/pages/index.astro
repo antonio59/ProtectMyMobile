@@ -69,6 +69,8 @@ const westminster = londonHotspots.find((h) => h.borough === 'Westminster') ?? l
               src="/images/hero-london.jpg"
               alt=""
               aria-hidden="true"
+              width="2048"
+              height="1012"
               loading="eager"
               fetchpriority="high"
               decoding="async"
@@ -83,16 +85,16 @@ const westminster = londonHotspots.find((h) => h.borough === 'Westminster') ?? l
                 <div class="flex flex-col sm:flex-row gap-2 sm:gap-4 mb-4 sm:mb-6">
                   <a
                     href="/prevention"
-                    class="inline-flex items-center justify-center gap-2 px-4 py-2 sm:px-6 sm:py-3 text-sm sm:text-base bg-card text-foreground rounded-xl font-semibold hover:bg-neutral-100 transition hover-lift touch-target"
+                    class="inline-flex items-center justify-center gap-2 min-h-11 px-4 py-2.5 sm:px-6 sm:py-3 text-sm sm:text-base bg-card text-foreground rounded-xl font-semibold hover:bg-neutral-100 transition hover-lift touch-target"
                   >
-                    <Shield className="size-4 sm:size-5" />
+                    <Shield className="size-4 sm:size-5" aria-hidden="true" />
                     <span>Protect your phone</span>
                   </a>
                   <a
                     href="/emergency"
-                    class="inline-flex items-center justify-center gap-2 px-4 py-2 sm:px-6 sm:py-3 text-sm sm:text-base bg-destructive text-destructive-foreground rounded-xl font-semibold hover:bg-destructive-hover transition hover-lift touch-target"
+                    class="inline-flex items-center justify-center gap-2 min-h-11 px-4 py-2.5 sm:px-6 sm:py-3 text-sm sm:text-base bg-destructive text-destructive-foreground rounded-xl font-semibold hover:bg-destructive-hover transition hover-lift touch-target"
                   >
-                    <AlertTriangle className="size-4 sm:size-5" />
+                    <AlertTriangle className="size-4 sm:size-5" aria-hidden="true" />
                     <span>Phone stolen? Act now</span>
                   </a>
                 </div>
@@ -105,11 +107,11 @@ const westminster = londonHotspots.find((h) => h.borough === 'Westminster') ?? l
         </div>
       </section>
 
-      <nav class="mb-10 sm:mb-12 flex flex-wrap gap-x-6 gap-y-2 text-sm sm:text-base border-b border-border pb-6" aria-label="Next steps">
-        <a href="/the-problem" class="font-semibold text-foreground hover:text-destructive underline-offset-4 hover:underline">How thieves operate</a>
-        <a href="/london-visitor-safety" class="font-semibold text-foreground hover:text-destructive underline-offset-4 hover:underline">Visitor safety</a>
-        <a href="/statistics" class="font-semibold text-foreground hover:text-destructive underline-offset-4 hover:underline">Hotspots and FOI data</a>
-        <a href="/press" class="font-semibold text-foreground hover:text-destructive underline-offset-4 hover:underline">For journalists</a>
+      <nav class="mb-10 sm:mb-12 flex flex-wrap gap-x-6 gap-y-1 text-sm sm:text-base border-b border-border pb-4" aria-label="Next steps">
+        <a href="/the-problem" class="inline-flex items-center min-h-11 py-2 font-semibold text-foreground hover:text-destructive underline-offset-4 hover:underline">How thieves operate</a>
+        <a href="/london-visitor-safety" class="inline-flex items-center min-h-11 py-2 font-semibold text-foreground hover:text-destructive underline-offset-4 hover:underline">Visitor safety</a>
+        <a href="/statistics" class="inline-flex items-center min-h-11 py-2 font-semibold text-foreground hover:text-destructive underline-offset-4 hover:underline">Hotspots and FOI data</a>
+        <a href="/press" class="inline-flex items-center min-h-11 py-2 font-semibold text-foreground hover:text-destructive underline-offset-4 hover:underline">For journalists</a>
       </nav>
 
       {latestNews.length > 0 && (
@@ -145,7 +147,7 @@ const westminster = londonHotspots.find((h) => h.borough === 'Westminster') ?? l
           <div class="p-5 sm:p-8 md:p-10">
             <p class="text-xs sm:text-sm font-bold uppercase tracking-[0.15em] text-background/70 mb-2 sm:mb-4">Safety slides</p>
             <h2 class="text-xl sm:text-2xl md:text-3xl leading-tight text-background mb-2">See how theft happens</h2>
-            <p class="text-sm sm:text-base text-neutral-400 max-w-2xl mb-4">
+            <p class="text-sm sm:text-base text-background/75 max-w-2xl mb-4">
               Short playbooks on moped snatches, transport grabs and nightlife.
             </p>
             <span class="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wide group-hover:gap-3 group-focus-within:gap-3 transition-all">

@@ -90,7 +90,14 @@ export function ScenarioCarousel({ images, title, summary, scenarioId }: Props) 
           <div className="flex snap-x snap-mandatory">
             {images.map((src, idx) => (
               <div className="min-w-0 flex-[0_0_100%] snap-center" key={src}>
-                <img src={src} alt={`${title}, slide ${idx + 1} of ${images.length}`} className="w-full h-auto object-contain bg-neutral" loading="lazy" />
+                <img
+                  src={src}
+                  alt={`${title}, slide ${idx + 1} of ${images.length}`}
+                  width={2880}
+                  height={1620}
+                  className="w-full aspect-[16/9] h-auto object-contain bg-neutral"
+                  loading={idx === 0 ? "eager" : "lazy"}
+                />
               </div>
             ))}
           </div>

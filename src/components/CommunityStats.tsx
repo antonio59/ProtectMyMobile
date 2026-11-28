@@ -84,7 +84,7 @@ export default function CommunityStatsDisplay({ initialStats }: Props) {
           <div className="mb-2">
             <div className="text-4xl font-bold text-destructive-foreground">{recoveryRate}%</div>
           </div>
-          <div className="text-xs text-destructive-foreground/70">
+          <div className="text-xs text-destructive-foreground/95">
             {100 - recoveryRate}% of phones are never recovered
           </div>
         </div>

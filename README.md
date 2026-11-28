@@ -86,7 +86,7 @@ pnpm run design:export      # Export tokens to src/styles/design-tokens.json
 
 ### 🛡️ Prevention & Recovery Resources
 - **Security Checkup:** Interactive 12-question assessment with personalized recommendations
-- **Emergency Guide:** 5-step action plan for when your phone is stolen
+- **Emergency Guide:** 5-step action plan with tappable quick-jump links (Lock, Passwords, SIM, Police, Banks) and direct tap-to-call `101` for when your phone is stolen
 - **Bank Directory:** Emergency contact numbers for all UK banks
 - **Mobile Provider Directory:** Contact numbers for network providers to block SIMs
 - **Scenario Gallery:** Visual guides showing common theft methods and prevention strategies
@@ -95,9 +95,9 @@ pnpm run design:export      # Export tokens to src/styles/design-tokens.json
 - **Loading Skeletons:** Smooth loading states for async content
 - **Print Styles:** Optimized print layouts for emergency guides
 - **Breadcrumbs:** Navigation aid on deep pages
-- **Mobile Emergency CTA:** Quick-access emergency button in mobile header
+- **Mobile Emergency CTA:** Labelled quick-access `Stolen?` button in the mobile header plus a scroll-activated floating button (hidden on `/emergency`)
 - **Design System:** [`DESIGN.md`](./DESIGN.md) with semantic tokens, linted via `@google/design.md`
-- **Responsive Design:** Mobile-first design optimized for all screen sizes
+- **Responsive Design:** Mobile-first design with 44px touch targets, accessible dark mode, and keyboard-friendly search modal
 
 ## 🛠️ Development
 

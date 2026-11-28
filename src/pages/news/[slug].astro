@@ -356,24 +356,24 @@ const articleSchema = {
           <div class="mt-8 p-5 sm:p-6 bg-foreground text-background rounded-xl border border-border">
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
               <div class="flex items-start gap-3">
-                <div class="p-2.5 bg-card rounded-lg ">
-                  <MessageSquare className="size-5 text-foreground" />
+                <div class="p-2.5 bg-background/15 rounded-lg shrink-0">
+                  <MessageSquare className="size-5 text-background" aria-hidden="true" />
                 </div>
                 <div>
-                  <p class="text-sm font-bold text-foreground">
+                  <p class="text-sm font-bold text-background">
                     Have you been affected by phone theft?
                   </p>
-                  <p class="text-xs text-muted-foreground mt-1">
+                  <p class="text-xs text-background/80 mt-1">
                     Share your experience anonymously and help others understand the real risks.
                   </p>
                 </div>
               </div>
               <a 
                 href="/community-experiences#share"
-                class="inline-flex items-center justify-center gap-2 px-4 py-2 sm:px-5 sm:py-2.5 bg-foreground text-background rounded-lg text-sm font-semibold hover:bg-foreground transition-colors whitespace-nowrap"
+                class="inline-flex items-center justify-center gap-2 min-h-11 px-4 py-2 sm:px-5 sm:py-2.5 bg-background text-foreground rounded-lg text-sm font-semibold hover:bg-neutral-100 transition-colors whitespace-nowrap"
               >
                 Share your experience
-                <ChevronRight className="size-4" />
+                <ChevronRight className="size-4" aria-hidden="true" />
               </a>
             </div>
           </div>
@@ -513,7 +513,7 @@ const articleSchema = {
 
 <style>
   .prose {
-    color: #374151;
+    color: var(--color-foreground);
     line-height: 1.7;
   }
   .prose p {
@@ -527,10 +527,10 @@ const articleSchema = {
     text-decoration: none;
   }
   .prose blockquote {
-    border-left: 3px solid #c8322b;
+    border-left: 3px solid var(--color-destructive);
     padding-left: 1rem;
     font-style: italic;
-    color: #6b6459;
+    color: var(--color-muted-foreground);
     margin: 1.5rem 0;
   }
   .prose img {

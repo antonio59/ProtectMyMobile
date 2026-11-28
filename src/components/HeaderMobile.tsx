@@ -14,7 +14,9 @@ import {
   HelpCircle,
   ChevronRight,
   ShoppingBag,
-  MapPin
+  MapPin,
+  Search,
+  Command
 } from 'lucide-react';
 import SiteSearch from './SiteSearch';
 import ThemeToggle from './ThemeToggle';
@@ -32,6 +34,7 @@ const desktopNavLinks = [
 const navLinks = [
   { href: '/the-problem', label: 'The Problem', icon: AlertTriangle },
   { href: '/statistics', label: 'Statistics', icon: BarChart3 },
+  { href: '/theft-map', label: 'Theft Map', icon: MapPin },
   { href: '/prevention', label: 'Prevention Guide', icon: BookOpen },
   { href: '/news', label: 'News', icon: Newspaper },
   { href: '/banks', label: 'Banks', icon: Building2 },
@@ -44,8 +47,15 @@ const navLinks = [
 
 export default function HeaderMobile() {
   const [isOpen, setIsOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  const lastSearchTriggerRef = useRef<HTMLElement | null>(null);
+
+  const openSearch = (trigger?: HTMLElement | null) => {
+    if (trigger) lastSearchTriggerRef.current = trigger;
+    setSearchOpen(true);
+  };
 
   const closeMenu = (returnFocus = true) => {
     setIsOpen(false);
@@ -117,7 +127,7 @@ export default function HeaderMobile() {
                 <a
                   key={link.href}
                   href={link.href}
-                  className="py-2 text-sm font-medium text-foreground hover:text-destructive transition-colors whitespace-nowrap"
+                  className="inline-flex items-center min-h-11 py-2 text-sm font-medium text-foreground hover:text-destructive transition-colors whitespace-nowrap"
                 >
                   {link.label}
                 </a>
@@ -127,41 +137,70 @@ export default function HeaderMobile() {
           {/* Search + Desktop CTA */}
           <div className="hidden lg:flex items-center gap-2">
             <ThemeToggle />
-            <SiteSearch />
+            <button
+              type="button"
+              onClick={(e) => openSearch(e.currentTarget)}
+              className="flex items-center gap-2 min-h-11 px-3 py-2 bg-neutral-100 hover:bg-neutral-200 rounded-lg text-muted-foreground transition-colors text-sm"
+              aria-label="Open search (Cmd+K)"
+            >
+              <Search className="size-4" aria-hidden="true" />
+              <span>Search...</span>
+              <kbd className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-card rounded text-xs font-medium border border-border">
+                <Command className="size-3" aria-hidden="true" />
+                <span>K</span>
+              </kbd>
+            </button>
             <a
               href="/emergency"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-destructive text-destructive-foreground rounded-lg font-bold uppercase tracking-wide hover:bg-destructive-hover transition text-xs whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 min-h-11 px-3.5 py-2 bg-destructive text-destructive-foreground rounded-lg font-bold uppercase tracking-wide hover:bg-destructive-hover transition text-xs whitespace-nowrap"
             >
-              <AlertTriangle className="size-4" />
+              <AlertTriangle className="size-4" aria-hidden="true" />
               Phone Stolen?
             </a>
           </div>
 
           {/* Mobile Search + Emergency + Menu */}
           <div className="lg:hidden flex items-center gap-1.5 sm:gap-2 shrink-0">
-            <div className="hidden min-[400px]:block"><ThemeToggle /></div>
-            <SiteSearch />
+            <div className="hidden min-[420px]:block"><ThemeToggle /></div>
+            <button
+              type="button"
+              onClick={(e) => openSearch(e.currentTarget)}
+              className="size-11 flex items-center justify-center rounded-xl bg-neutral-100 hover:bg-neutral-200 text-muted-foreground transition-colors"
+              aria-label="Open search"
+            >
+              <Search className="size-5" aria-hidden="true" />
+            </button>
             <a
               href="/emergency"
-              className="size-11 flex items-center justify-center bg-destructive text-destructive-foreground rounded-xl hover:scale-105 active:scale-90 transition-transform duration-150"
+              className="min-h-11 px-2.5 sm:px-3 inline-flex items-center justify-center gap-1.5 bg-destructive text-destructive-foreground rounded-xl font-bold text-xs uppercase tracking-wide hover:bg-destructive-hover active:scale-95 transition whitespace-nowrap"
               aria-label="Emergency - Phone stolen?"
             >
-              <AlertTriangle className="size-5" />
+              <AlertTriangle className="size-4 shrink-0" aria-hidden="true" />
+              <span>Stolen?</span>
             </a>
             <button
               ref={toggleRef}
+              type="button"
               onClick={() => setIsOpen(!isOpen)}
               className="size-11 flex items-center justify-center rounded-xl bg-neutral-100 hover:bg-neutral-200 transition-colors hover:scale-105 active:scale-90 transition-transform duration-150"
               aria-expanded={isOpen}
               aria-controls="mobile-menu"
               aria-label={isOpen ? 'Close menu' : 'Open menu'}
             >
-              {isOpen ? <X className="size-5" /> : <Menu className="size-5" />}
+              {isOpen ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
             </button>
           </div>
         </div>
       </div>
     </header>
+
+      {/* Single SiteSearch modal rendered outside <header> so backdrop-blur cannot trap fixed positioning */}
+      <SiteSearch
+        isOpen={searchOpen}
+        onOpen={() => setSearchOpen(true)}
+        onClose={() => setSearchOpen(false)}
+        returnFocusRef={lastSearchTriggerRef}
+      />
 
       {/* Mobile Menu Overlay (must live OUTSIDE the header: its backdrop-blur
           creates a containing block that would trap fixed positioning) */}
@@ -178,50 +217,53 @@ export default function HeaderMobile() {
       <div
         id="mobile-menu"
         ref={panelRef}
-        className={`fixed top-0 right-0 h-full w-[85%] max-w-sm z-50 shadow-2xl lg:hidden overflow-hidden bg-card transition-transform duration-200 ease-out ${
+        role="dialog"
+        aria-modal="true"
+        aria-label="Navigation menu"
+        className={`fixed top-0 right-0 h-dvh w-[85%] max-w-sm z-50 shadow-2xl lg:hidden overflow-hidden bg-card flex flex-col transition-transform duration-200 ease-out ${
           isOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
         inert={!isOpen}
       >
         {/* Menu Header */}
-        <div className="flex items-center justify-between p-4 border-b border-border bg-card">
+        <div className="flex items-center justify-between p-4 border-b border-border bg-card shrink-0">
           <span className="font-bold text-lg text-primary">Menu</span>
           <div className="flex items-center gap-2">
             <ThemeToggle />
             <button
-            onClick={() => closeMenu()}
-            className="size-11 flex items-center justify-center rounded-xl bg-neutral-200 hover:bg-neutral-300 hover:scale-105 active:scale-90 transition duration-150"
-            aria-label="Close menu"
-          >
-            <X className="size-6 text-foreground" />
-          </button>
+              type="button"
+              onClick={() => closeMenu()}
+              className="size-11 flex items-center justify-center rounded-xl bg-neutral-200 hover:bg-neutral-300 hover:scale-105 active:scale-90 transition duration-150"
+              aria-label="Close menu"
+            >
+              <X className="size-6 text-foreground" aria-hidden="true" />
+            </button>
           </div>
         </div>
 
         {/* CTA Buttons */}
-        <div className="p-4 space-y-3 border-b border-border bg-neutral-50">
+        <div className="p-4 space-y-3 border-b border-border bg-neutral shrink-0">
           <a
             href="/emergency"
-            className="flex items-center justify-center gap-2 w-full px-4 py-3 bg-destructive text-destructive-foreground rounded-xl font-bold shadow-lg hover:scale-[1.01] active:scale-[0.99] transition-transform duration-150"
+            className="flex items-center justify-center gap-2 min-h-11 w-full px-4 py-3 bg-destructive text-destructive-foreground rounded-xl font-bold shadow-lg hover:bg-destructive-hover active:scale-[0.99] transition"
             onClick={() => setIsOpen(false)}
           >
-            <AlertTriangle className="size-5" />
+            <AlertTriangle className="size-5" aria-hidden="true" />
             Phone Stolen? Act Now
           </a>
           <a
             href="/security-checkup"
-            className="flex items-center justify-center gap-2 w-full px-4 py-3 border-2 border-primary text-primary rounded-xl font-semibold hover:scale-[1.01] active:scale-[0.99] transition-transform duration-150"
+            className="flex items-center justify-center gap-2 min-h-11 w-full px-4 py-3 border-2 border-primary text-primary rounded-xl font-semibold hover:bg-primary-subtle active:scale-[0.99] transition"
             onClick={() => setIsOpen(false)}
           >
-            <Shield className="size-5" />
+            <Shield className="size-5" aria-hidden="true" />
             Security Checkup
           </a>
         </div>
 
         {/* Navigation Links */}
         <nav
-          className="p-4 bg-card overflow-y-auto"
-          style={{ maxHeight: 'calc(100vh - 220px)' }}
+          className="flex-1 min-h-0 p-4 bg-card overflow-y-auto"
           aria-label="Mobile navigation"
         >
           <ul className="space-y-1">
@@ -229,12 +271,12 @@ export default function HeaderMobile() {
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className="flex items-center gap-3 px-4 py-3 rounded-xl text-foreground hover:bg-neutral-100 active:bg-neutral-200 transition-colors group"
+                  className="flex items-center gap-3 min-h-11 px-4 py-2.5 rounded-xl text-foreground hover:bg-neutral-100 active:bg-neutral-200 transition-colors group"
                   onClick={() => setIsOpen(false)}
                 >
-                  <link.icon className="size-5 text-muted-foreground group-hover:text-primary group-focus-within:text-primary transition-colors" />
+                  <link.icon className="size-5 text-muted-foreground group-hover:text-primary group-focus-within:text-primary transition-colors" aria-hidden="true" />
                   <span className="font-medium flex-1">{link.label}</span>
-                  <ChevronRight className="size-4 text-neutral-300 group-hover:text-primary group-focus-within:text-primary transition-colors" />
+                  <ChevronRight className="size-4 text-neutral-300 group-hover:text-primary group-focus-within:text-primary transition-colors" aria-hidden="true" />
                 </a>
               </li>
             ))}
@@ -242,7 +284,7 @@ export default function HeaderMobile() {
         </nav>
 
         {/* Footer */}
-        <div className="absolute bottom-0 left-0 right-0 p-4 border-t border-border bg-neutral-50">
+        <div className="shrink-0 p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] border-t border-border bg-neutral">
           <p className="text-xs text-muted-foreground text-center">
             Protecting UK residents from mobile theft
           </p>
