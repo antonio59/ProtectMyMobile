@@ -42,11 +42,17 @@
   //   fetches), ADMIN_SESSION_VERSION (optional — bump to log out all admins)
 
   "triggers": {
+    // Cloudflare cron weekdays are 1 = Sunday … 7 = Saturday (not Unix 0/7).
+    // "0" is invalid. Use SUN/MON abbreviations so the intended day cannot
+    // drift. Every string here must match a key in src/worker.ts CRON_JOBS
+    // exactly — event.cron is the trigger string, and an unknown string is
+    // a silent no-op.
+    // https://developers.cloudflare.com/workers/configuration/cron-triggers/
     "crons": [
-      "0 8 * * *",   // daily: police.uk refresh + WDTK monitor
-      "30 4 * * *",  // daily: retention purge
-      "0 8 * * 7",   // weekly (Sun): news fetch
-      "17 7 1 * *"   // monthly (1st): directory verification
+      "0 8 * * *",    // daily: police.uk refresh + WDTK monitor
+      "30 4 * * *",   // daily: retention purge
+      "0 8 * * SUN",  // weekly Sunday 08:00 UTC: news fetch
+      "17 7 1 * *"    // monthly (1st): directory verification
     ]
   }
 }

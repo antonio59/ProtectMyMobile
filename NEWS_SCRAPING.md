@@ -107,7 +107,13 @@ The `/news` page displays:
 
 **Wired in:** `wrangler.jsonc` triggers + `src/worker.ts` `CRON_JOBS`
 
-**Schedule:** Weekly on Sundays at 8:00 AM UTC (`0 8 * * 0`)
+**Schedule:** Weekly on Sundays at 8:00 AM UTC (`0 8 * * SUN`).
+
+Cloudflare cron triggers number weekdays **1 = Sunday through 7 = Saturday**;
+`0` is rejected, and `7` means Saturday, not Sunday. Use the `SUN` abbreviation
+and keep the wrangler trigger string identical to the `CRON_JOBS` map key in
+`src/worker.ts`, otherwise the scheduled handler no-ops. See
+https://developers.cloudflare.com/workers/configuration/cron-triggers/
 
 **Behavior:**
 
