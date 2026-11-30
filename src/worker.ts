@@ -54,13 +54,16 @@ interface CronJob {
   path: string;
 }
 
-// Mirrors the old netlify/functions/scheduled-* triggers.
+// Keys must be identical to the wrangler.jsonc triggers.crons strings.
+// Cloudflare weekday numbers are 1 = Sunday … 7 = Saturday; "0" is invalid,
+// and "7" is Saturday, not Sunday. Prefer SUN/MON abbreviations.
+// https://developers.cloudflare.com/workers/configuration/cron-triggers/
 const CRON_JOBS: Record<string, CronJob[]> = {
   '0 8 * * *': [
     { name: 'scheduled-police-data', path: '/api/admin/fetch-police-uk?mode=recent&months=3' },
     { name: 'scheduled-wdtk', path: '/api/cron/monitor-wdtk' },
   ],
-  '0 8 * * 7': [{ name: 'scheduled-news', path: '/api/cron/fetch-news' }],
+  '0 8 * * SUN': [{ name: 'scheduled-news', path: '/api/cron/fetch-news' }],
   // Daily purge so retention deadlines are honoured within ~24h — the old
   // monthly run could leave expired data in place for up to ~31 days.
   '30 4 * * *': [{ name: 'scheduled-purge-data', path: '/api/cron/purge-data' }],
@@ -126,6 +129,10 @@ export default {
 
   scheduled(event: CronEvent, env: WorkerEnv, ctx: WorkerExecutionContext): void {
     const jobs = CRON_JOBS[event.cron] ?? [];
+    if (jobs.length === 0) {
+      console.error(`[cron] no jobs mapped for trigger "${event.cron}"`);
+      return;
+    }
     ctx.waitUntil(
       Promise.all(jobs.map((job) => runCronJob(env, job))).then(() => undefined),
     );
