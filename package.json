@@ -37,7 +37,7 @@
     "@types/react-dom": "^19.3.0",
     "@typesafe-ai/sdk": "0.7.0",
     "astro": "^7.4.13",
-    "chart.js": "^4.6.1",
+    "chart.js": "^4.6.2",
     "clsx": "^2.1.1",
     "convex": "^1.51.0",
     "lucide-react": "^0.577.0",
