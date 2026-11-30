@@ -50,7 +50,7 @@ import { SITE_URL } from '../lib/site';
           "@type": "HowToStep",
           "position": 5,
           "name": "Check Bank Accounts",
-          "text": "Monitor your bank accounts for unauthorised transactions and contact your bank to flag potential fraud.",
+          "text": "Monitor your bank accounts for unauthorised transactions and contact your bank to flag potential fraud. If someone contacts you claiming to be your bank, stop, hang up, and call 159 to reach your bank's fraud team securely.",
           "url": `${SITE_URL}/emergency#step-5`
         },
         {
@@ -87,7 +87,7 @@ import { SITE_URL } from '../lib/site';
           "name": "How do I report a stolen phone to UK police?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Report online at police.uk or call 101 for non-emergencies. You will need your phone's make, model, IMEI number (dial *#06#), time and location of theft, and any tracking data. You will receive a crime reference number needed for insurance claims."
+            "text": "Report online at police.uk or call 101 for non-emergencies. If the theft happened on a train, the Tube, or at a station, text British Transport Police on 61016 for a non-emergency report, or call 0800 40 50 40; call 999 if it is happening now. You will need your phone's make, model, IMEI number, time and location of theft, and any tracking data. You cannot retrieve the IMEI by dialling *#06# once the phone is gone — look on the original box, the purchase receipt, your mobile account, your Apple Account device list, or Google Find My Device. You will receive a crime reference number needed for insurance claims."
           }
         },
         {
@@ -257,7 +257,11 @@ import { SITE_URL } from '../lib/site';
                   Call 101 (non-emergency)
                 </a>
               </div>
-              <p class="text-xs sm:text-sm text-muted-foreground mt-2">Or call <a href="tel:101" class="font-semibold text-foreground underline underline-offset-2">101</a> for non-emergency police assistance</p>
+              <p class="text-xs sm:text-sm text-muted-foreground mt-2">Or call <a href="tel:101" class="font-semibold text-foreground underline underline-offset-2">101</a> for non-emergency police assistance.</p>
+              <p class="text-xs sm:text-sm text-foreground mt-3">
+                If it was taken on a train, the Tube, or at a station, text British Transport Police on <a href="sms:61016" class="font-semibold underline underline-offset-2">61016</a> for a non-emergency report, or call <a href="tel:0800405040" class="font-semibold underline underline-offset-2">0800 40 50 40</a>. In an emergency, or if the theft is happening now, call <a href="tel:999" class="font-semibold underline underline-offset-2">999</a>.
+                <a href="https://www.btp.police.uk/police-forces/british-transport-police/areas/campaigns/61016-text-service/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2">BTP 61016 guidance</a>.
+              </p>
             </div>
           </div>
         </div>
@@ -271,9 +275,18 @@ import { SITE_URL } from '../lib/site';
             <div class="flex-1">
               <h2 class="text-base sm:text-lg md:text-xl font-semibold mb-1.5 sm:mb-2">Check Your Bank Accounts</h2>
               <p class="text-foreground mb-3 sm:mb-4 text-sm sm:text-base">Monitor for unauthorised transactions and contact your bank immediately if you spot anything suspicious.</p>
-              <a href="/banks" class="inline-flex items-center justify-center rounded-lg text-xs sm:text-sm font-medium bg-primary text-primary-foreground hover:bg-primary-hover min-h-11 px-3 sm:px-4 py-2">
-                View UK Bank Emergency Contacts
-              </a>
+              <p class="text-foreground mb-3 sm:mb-4 text-xs sm:text-sm">
+                If someone contacts you claiming to be your bank, or you need to reach your bank's fraud team securely, stop, hang up, and call <a href="tel:159" class="font-semibold underline underline-offset-2">159</a>. 159 connects you to participating UK banks; it will never call you.
+                Source: <a href="https://stopscamsuk.org.uk/campaign/get-help-now/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2">Stop Scams UK</a>.
+              </p>
+              <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+                <a href="tel:159" class="inline-flex items-center justify-center rounded-lg text-xs sm:text-sm font-semibold border border-border bg-card text-foreground hover:bg-neutral-100 min-h-11 px-3 sm:px-4 py-2">
+                  Call 159 (bank fraud)
+                </a>
+                <a href="/banks" class="inline-flex items-center justify-center rounded-lg text-xs sm:text-sm font-medium bg-primary text-primary-foreground hover:bg-primary-hover min-h-11 px-3 sm:px-4 py-2">
+                  View UK Bank Emergency Contacts
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -360,7 +373,12 @@ import { SITE_URL } from '../lib/site';
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
           <div class="p-3 sm:p-4 border border-primary rounded-lg sm:rounded-xl">
             <h3 class="after-step-heading mb-1 sm:mb-2">Report IMEI to Police</h3>
-            <p class="text-foreground text-xs sm:text-sm">Provide your device's IMEI number when filing the police report (find by dialing *#06#).</p>
+            <p class="text-foreground text-xs sm:text-sm">
+              Provide your device's IMEI when you file the police report. You cannot retrieve it by dialling <code class="font-mono">*#06#</code> once the phone is gone. Look on the original box, the purchase receipt, or your mobile account. From another device, open your
+              <a href="https://support.apple.com/en-gb/108037" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2">Apple Account device list</a>
+              or the information icon in
+              <a href="https://support.google.com/store/answer/3333000?hl=en-GB" target="_blank" rel="noopener noreferrer" class="underline underline-offset-2">Google Find My Device</a>.
+            </p>
           </div>
 
           <div class="p-3 sm:p-4 border border-primary rounded-lg sm:rounded-xl">
