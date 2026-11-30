@@ -4,6 +4,7 @@ import sitemap from '@astrojs/sitemap';
 import cloudflare from '@astrojs/cloudflare';
 import tailwindcss from '@tailwindcss/vite';
 import path from 'path';
+import { esmExternalRequirePlugin } from 'vite';
 import { fileURLToPath } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -36,7 +37,18 @@ export default defineConfig({
   ],
 
   vite: {
-    plugins: [tailwindcss()],
+    plugins: [
+      tailwindcss(),
+      // @cloudflare/vite-plugin >= 1.70 builds the Worker with platform
+      // "neutral" and no longer rewrites require() of Node builtins, so CJS
+      // deps such as postcss (via sanitize-html) crash at request time with
+      // "Calling `require` for \"path\"...". Turn those requires into ESM
+      // imports; nodejs_compat provides the builtins at runtime.
+      esmExternalRequirePlugin({
+        external: [/^(node:)?(path|url|fs)$/],
+        skipDuplicateCheck: true,
+      }),
+    ],
     resolve: {
       alias: {
         '@': path.resolve(__dirname, './src')
