@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file.
 
 ## Release notes
 
+## [1.1.5] - 2026-11-30
+
+The emergency guide now notes that an iPhone running iOS 15 or later can still be located in Find My after a remote erase, and that a factory-reset Android is no longer available in Find Hub, with links to the official Apple and Google pages.
+
 ## [1.1.4] - 2026-11-30
 
 The emergency guide no longer tells people to dial *#06# to find an IMEI after the phone is already gone. It points to the original box, the purchase receipt, the mobile account, the Apple Account device list, or Google Find My Device instead. The guide now includes the Stop Scams UK 159 bank-fraud number and British Transport Police's 61016 text service for thefts on the rail network.
@@ -222,6 +226,11 @@ First recorded release of ProtectMyMobile — an independent UK mobile phone the
 
 ### Changes
 
+- Note locate-after-erase differences on the emergency guide (v1.1.5) (#185)
+
+An iPhone that was running iOS 15 or later can still be located in
+Find My after a remote erase, per Apple Support. A factory-reset
+Android is no longer available in Find Hub, per Google Account Help.
 - Fix post-theft IMEI advice and add 159 and 61016 (v1.1.4) (#184)
 
 * Replace share image and clean syndicated news bodies (v1.1.2)
@@ -2003,6 +2012,7 @@ Co-authored-by: factory-droid[bot] <138933559+factory-droid[bot]@users.noreply.g
 
 ### Documentation
 
+- Update changelog [skip ci]
 - Update changelog [skip ci]
 - Update changelog [skip ci]
 - Update changelog [skip ci]
