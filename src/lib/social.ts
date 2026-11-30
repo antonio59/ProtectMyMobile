@@ -3,9 +3,9 @@
  * live @ProtectMyMob account (display name ProtectMyMobile) before being
  * wired into share metadata and the footer.
  */
-export const X_HANDLE = "ProtectMyMob";
-export const X_HANDLE_AT = "@ProtectMyMob";
-export const X_PROFILE_URL = "https://x.com/ProtectMyMob";
+const X_HANDLE = "ProtectMyMob";
+export const X_HANDLE_AT = `@${X_HANDLE}`;
+export const X_PROFILE_URL = `https://x.com/${X_HANDLE}`;
 
 export const OG_IMAGE_PATH = "/og-image.jpg";
 export const OG_IMAGE_SQUARE_PATH = "/og-image-square.jpg";
