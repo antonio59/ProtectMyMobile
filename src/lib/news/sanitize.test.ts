@@ -44,7 +44,7 @@ describe("stripScrapeArtifacts", () => {
     assert.match(cleaned, /Police are looking for a pair/);
     assert.doesNotMatch(cleaned, /Title:/i);
     assert.doesNotMatch(cleaned, /URL Source/i);
-    assert.doesNotMatch(cleaned, /news\.google\.com/);
+    assert.equal(cleaned.toLowerCase().includes("news.google.com"), false);
     assert.doesNotMatch(cleaned, /Markdown Content/i);
   });
 });
