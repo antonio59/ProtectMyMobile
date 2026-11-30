@@ -9,6 +9,10 @@ All notable changes to this project are documented in this file.
 
 ## Release notes
 
+## [1.1.5] - 2026-11-30
+
+The emergency guide now notes that an iPhone running iOS 15 or later can still be located in Find My after a remote erase, and that a factory-reset Android is no longer available in Find Hub, with links to the official Apple and Google pages.
+
 ## [1.1.4] - 2026-11-30
 
 The emergency guide no longer tells people to dial *#06# to find an IMEI after the phone is already gone. It points to the original box, the purchase receipt, the mobile account, the Apple Account device list, or Google Find My Device instead. The guide now includes the Stop Scams UK 159 bank-fraud number and British Transport Police's 61016 text service for thefts on the rail network.
