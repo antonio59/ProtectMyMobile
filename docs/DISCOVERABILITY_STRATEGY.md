@@ -590,7 +590,7 @@ If engaging on Reddit in the future:
 #### Twitter/X - Primary Platform
 
 **Profile Setup:**
-- Handle: @ProtectMyMobileUK (or similar available variant)
+- Handle: @ProtectMyMob (verified live account; display name ProtectMyMobile)
 - Bio: "UK's resource for mobile theft prevention & emergency response. Real-time theft news, statistics, and safety tips. #PhoneSafety #UKSafety"
 - Profile image: Clean logo
 - Banner: "Your phone was stolen? Here's what to do" with CTA to website

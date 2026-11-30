@@ -7,6 +7,7 @@ import '../styles/global.css';
 import CookieConsent from '../components/CookieConsent.astro';
 import { normalizeGoogleSiteVerification } from '@/lib/googleSiteVerification';
 import { SITE_URL } from '../lib/site';
+import { X_HANDLE_AT, X_PROFILE_URL, OG_IMAGE_PATH, OG_IMAGE_SQUARE_PATH, OG_IMAGE_ALT } from '../lib/social';
 
 interface Props {
   title: string;
@@ -25,7 +26,7 @@ const {
   title, 
   description = defaultDescription,
   canonicalPath,
-  ogImage = "/og-image.png",
+  ogImage = OG_IMAGE_PATH,
   ogType = "website",
   publishedTime,
   modifiedTime,
@@ -51,7 +52,7 @@ const defaultSchema = {
     "@type": "Country",
     "name": "United Kingdom"
   },
-    "sameAs": [`${siteUrl}/press`, `${siteUrl}/about`]
+    "sameAs": [`${siteUrl}/press`, `${siteUrl}/about`, X_PROFILE_URL]
 };
 
 // WebSite schema for search box
@@ -103,22 +104,23 @@ const pinterestDomainVerify = (import.meta.env.PUBLIC_PINTEREST_DOMAIN_VERIFY ??
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="ProtectMyMobile | a phone is stolen in London every seven minutes. UK phone theft prevention and recovery guide." />
+    <meta property="og:image:alt" content={OG_IMAGE_ALT} />
     <!-- Square variant for platforms that crop to 1:1 (WhatsApp, Instagram DMs, feed previews) -->
-    <meta property="og:image" content={`${siteUrl}/og-image-square.png`} />
+    <meta property="og:image" content={`${siteUrl}${OG_IMAGE_SQUARE_PATH}`} />
     <meta property="og:image:width" content="1080" />
     <meta property="og:image:height" content="1080" />
-    <meta property="og:image:alt" content="ProtectMyMobile | a phone is stolen in London every seven minutes. UK phone theft prevention and recovery guide." />
+    <meta property="og:image:alt" content={OG_IMAGE_ALT} />
     <meta property="og:site_name" content="ProtectMyMobile" />
     <meta property="og:locale" content="en_GB" />
     
     <!-- Twitter/X -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content={X_HANDLE_AT} />
     <meta name="twitter:url" content={canonicalUrl} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
-    <meta name="twitter:image:alt" content="ProtectMyMobile | a phone is stolen in London every seven minutes. UK phone theft prevention and recovery guide." />
+    <meta name="twitter:image:alt" content={OG_IMAGE_ALT} />
     {ogType === "article" && publishedTime && (
       <>
         <meta property="article:published_time" content={publishedTime} />

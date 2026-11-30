@@ -4,6 +4,7 @@ import HeaderMobile from '../components/HeaderMobile';
 import Footer from '../components/Footer.astro';
 import { getNewsPosts } from '../lib/convexData';
 import { isUkPhoneTheftStory, sanitizeNewsExcerpt } from '../lib/news/geo';
+import { displaySourceName } from '../lib/news/sanitize';
 import { SITE_URL } from '../lib/site';
 import type { NewsPost } from '../types/news';
 import { Newspaper, ArrowRight, Gavel, Siren, ShieldAlert, TrendingUp, Lightbulb, FileText, Rss, Clock, Filter, Images } from 'lucide-react';
@@ -25,7 +26,12 @@ try {
     )
     .map((post) => ({
       ...post,
-      excerpt: sanitizeNewsExcerpt(post.excerpt, "UK phone theft coverage."),
+      excerpt: sanitizeNewsExcerpt(post.excerpt, "UK phone theft coverage.", post.title),
+      sourceName: displaySourceName({
+        sourceName: post.sourceName,
+        sourceUrl: post.sourceUrl,
+        title: post.title,
+      }) || undefined,
     }));
   if (posts.length > 0 && posts[0].publishedAt) {
     lastUpdated = new Date(posts[0].publishedAt).toLocaleDateString('en-GB', {

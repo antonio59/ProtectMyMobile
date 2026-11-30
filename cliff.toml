@@ -9,6 +9,10 @@ All notable changes to this project are documented in this file.
 
 ## Release notes
 
+## [1.1.2] - 2026-11-30
+
+Replaced the default share image so it shows protectmymobile.org and the site tagline instead of the old .xyz domain, and compressed it to a lightweight JPEG. Added the verified @ProtectMyMob handle as twitter:site and a footer link to the X profile. Syndicated news bodies, excerpts, and the RSS feed now strip script, style, JSON-LD, and Jina Reader leftovers; thin or garbled bodies are hidden or rejected at import; outlet names are recovered when a post was stored as "News Feed"; related-story links stay on-site; and the "More Newss" heading typo is gone.
+
 ## [1.1.1] - 2026-11-28
 
 The dead-code check no longer fails the build over unused TypeScript types; those findings are reported as warnings instead. Stale Fallow config for the Worker entry file and generated Worker type definitions was removed.

@@ -4,14 +4,14 @@
 - Utility scripts (e.g., OG image conversion).
 
 ## Setup & Run
-- Convert OG PNG: `node scripts/convert-og-image.mjs`
+- Convert OG image: `node scripts/convert-og-image.mjs` (writes JPEG under ~150 KB)
 - Verify published stats vs live data: `npx tsx scripts/verify-statistics.ts` (needs `PUBLIC_CONVEX_URL`)
 - Remove synthetic seed records: `npx tsx scripts/delete-seed-data.ts` (dry-run; add `--apply`, needs `PUBLIC_CONVEX_URL` + `CONVEX_ADMIN_TOKEN`/`CRON_SECRET`)
-- Uses `@resvg/resvg-js`; ensure deps installed (`pnpm install`).
+- Uses `@resvg/resvg-js` and `sharp`; ensure deps installed (`pnpm install`).
 
 ## Patterns & Conventions
 - Keep scripts ESM (`type: module`).
-- Write outputs to `public/` (e.g., `og-image.png`).
+- Write outputs to `public/` (e.g., `og-image.jpg`).
 
 ## Touch Points
 - `scripts/convert-og-image.mjs`

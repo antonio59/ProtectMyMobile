@@ -1,34 +1,12 @@
 import { parse } from "node-html-parser";
 import { readBodyCapped } from "../fetch";
+import { stripHtml, sanitizeNewsText } from "./sanitize";
 
-const HTML_ENTITIES: Record<string, string> = {
-  "&nbsp;": " ",
-  "&amp;": "&",
-  "&lt;": "<",
-  "&gt;": ">",
-  "&quot;": '"',
-  "&#39;": "'",
-  "&apos;": "'",
-  "&mdash;": "—",
-  "&ndash;": "–",
-  "&hellip;": "...",
-};
-
-export function stripHtml(html: string): string {
-  if (!html) return "";
-  let text = html.replace(/<[^>]*>/g, " ");
-  for (const [entity, char] of Object.entries(HTML_ENTITIES)) {
-    text = text.replace(new RegExp(entity, "g"), char);
-  }
-  text = text.replace(/&#(\d+);/g, (_match, dec) => String.fromCharCode(Number(dec)));
-  text = text.replace(/&#x([0-9a-f]+);/gi, (_match, hex) => String.fromCharCode(parseInt(hex, 16)));
-  return text.replace(/\s+/g, " ").trim();
-}
+export { stripHtml };
 
 export function extractExcerpt(content: string | undefined, maxLength = 150): string {
   if (!content) return "No excerpt available.";
-  const cleanText = stripHtml(content)
-    .replace(/\{"@context"[\s\S]*/, "")
+  const cleanText = sanitizeNewsText(content)
     .replace(/this content is provided by[\s\S]*/i, "")
     .trim();
   if (!cleanText) return "No excerpt available.";

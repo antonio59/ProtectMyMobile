@@ -7,6 +7,7 @@ import { fetchFeed } from "../../../lib/news/fetcher";
 import { calculateRelevanceScore } from "../../../lib/news/scorer";
 import { categorizeArticle } from "../../../lib/news/categorizer";
 import { stripHtml, extractExcerpt, scrapeArticleContent } from "../../../lib/news/scraper";
+import { sanitizeNewsText, isThinOrGarbageBody, displaySourceName } from "../../../lib/news/sanitize";
 import { generateSlug, isDuplicateTitle, titleSimilarity } from "../../../lib/news/dedup";
 import { sendNewArticlesEmail, triggerBuildHook } from "../../../lib/news/notifier";
 import { createJudge, type NewsJudge } from "../../../lib/news/judge";
@@ -31,7 +32,7 @@ function processFeeds(feedResults: FeedResult[]) {
 
   for (const result of feedResults) {
     if (result.items.length > 0) {
-      allItems.push(...result.items);
+      allItems.push(...result.items.map((item) => ({ ...item, feedName: result.source.name })));
       sourcesFetched.push(result.source.name);
     } else if (result.error) {
       sourcesFailed.push({ name: result.source.name, error: result.error });
@@ -174,10 +175,13 @@ function toSyndicationSummary(text: string): string {
   return words.slice(0, SYNDICATION_WORD_LIMIT).join(" ").replace(/[.,;:\u2013\u2014-]+$/, "") + "\u2026";
 }
 
-function feedSourceName(article: any): string | undefined {
-  const s = article.source;
-  const name = typeof s === "string" ? s : s?._;
-  return name?.trim() || undefined;
+function feedSourceName(article: any): string {
+  const rssSource = typeof article.source === "string" ? article.source : article.source?._;
+  return displaySourceName({
+    sourceName: rssSource || article.feedName,
+    sourceUrl: article.link,
+    title: article.title,
+  });
 }
 
 async function createPost(
@@ -191,36 +195,48 @@ async function createPost(
   const slug = generateSlug(article.title!);
   if (existingSlugs.has(slug)) return null;
 
-  const cleanSnippet = stripHtml(article.contentSnippet || article.content || "");
+  const sourceName = feedSourceName(article);
+  const cleanSnippet = sanitizeNewsText(article.contentSnippet || article.content || "", { title: article.title });
   const category = verdict?.category ?? categorizeArticle(article.title!, cleanSnippet);
 
   let finalContent = "";
   let featuredImageUrl: string | null = null;
 
+  // Prefer a 90-word summary of RSS full text over scraping the page. Sanitize
+  // before the word cap so script, JSON-LD, and Jina headers do not count as copy.
   const rssFullContent = (article as any)["content:encoded"];
-  if (rssFullContent && stripHtml(rssFullContent).trim().length > 200) {
-    finalContent = toSyndicationSummary(stripHtml(rssFullContent).trim());
+  const rssClean = sanitizeNewsText(rssFullContent, { title: article.title });
+  if (rssFullContent && rssClean.length > 200) {
+    finalContent = toSyndicationSummary(rssClean);
     logMessage("info", `Stored summary of RSS content for ${article.title!.substring(0, 40)}`);
   } else {
     const scraped = await scrapeArticleContent(article.link!);
-    const fallbackContent = stripHtml(article.content || article.contentSnippet || "").trim();
-    if (scraped.content !== "Content to be curated.") {
-      finalContent = toSyndicationSummary(scraped.content);
+    const scrapedClean = scraped.content !== "Content to be curated."
+      ? sanitizeNewsText(scraped.content, { title: article.title })
+      : "";
+    const fallbackContent = sanitizeNewsText(article.content || article.contentSnippet || "", { title: article.title });
+    if (scrapedClean.length > 100) {
+      finalContent = toSyndicationSummary(scrapedClean);
     } else if (fallbackContent.length > 100) {
       finalContent = toSyndicationSummary(fallbackContent);
+    } else if (cleanSnippet.length > 50) {
+      finalContent = toSyndicationSummary(cleanSnippet);
     } else {
-      finalContent = cleanSnippet.length > 50
-        ? `${article.title!}\n\n${cleanSnippet}`
-        : `${article.title!}\n\n(Source: ${feedSourceName(article) || "News Feed"})`;
+      finalContent = "";
     }
     featuredImageUrl = scraped.featuredImageUrl;
+  }
+
+  if (isThinOrGarbageBody(finalContent, article.title)) {
+    logMessage("warning", `Skipped thin or garbage body: ${article.title}`, sourceName || article.link);
+    return null;
   }
 
   let excerpt = extractExcerpt(finalContent, 150);
   if (excerpt === "No excerpt available." || excerpt.length < 30) {
     excerpt = cleanSnippet.length > 30
       ? extractExcerpt(cleanSnippet, 150)
-      : `${article.title!} - read the full article for more details.`;
+      : `${article.title!} — read the original report for the full story.`;
   }
 
   const newPostId = await convex.mutation(api.newsPosts.create, {
@@ -232,7 +248,7 @@ async function createPost(
     authorName: "Automated News Bot",
     category,
     sourceUrl: article.link,
-    sourceName: feedSourceName(article) || "News Feed",
+    sourceName: sourceName || undefined,
     featuredImageUrl: featuredImageUrl || undefined,
     published: !verdict?.holdForReview,
   });
@@ -242,7 +258,7 @@ async function createPost(
         _id: newPostId,
         title: article.title!,
         sourceUrl: article.link,
-        sourceName: feedSourceName(article) || "News Feed",
+        sourceName: sourceName || undefined,
         category,
         relevanceScore,
         heldForReview: !!verdict?.holdForReview,

@@ -1,3 +1,4 @@
+import { sanitizeNewsText } from "./sanitize";
 const UK_SIGNALS = [
   "united kingdom",
   "northern ireland",
@@ -281,9 +282,10 @@ function hasSignal(blob: string, signal: string): boolean {
   return new RegExp(`\\b${escaped}\\b`, "i").test(blob);
 }
 
-export function sanitizeNewsExcerpt(excerpt: string | undefined, fallback = ""): string {
+export function sanitizeNewsExcerpt(excerpt: string | undefined, fallback = "", title?: string): string {
   if (!excerpt) return fallback;
-  let text = excerpt.replace(/\{"@context"[\s\S]*/, "").trim();
+  const text = sanitizeNewsText(excerpt, { title });
+  if (!text) return fallback;
   const lower = text.toLowerCase();
   if (JUNK_EXCERPT.some((s) => lower.includes(s))) {
     return fallback;
