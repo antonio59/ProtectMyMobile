@@ -1,7 +1,7 @@
 {
   "name": "protectmymobile-astro",
   "type": "module",
-  "version": "1.1.4",
+  "version": "1.1.5",
   "scripts": {
     "dev": "wrangler types && astro dev",
     "start": "astro dev",
