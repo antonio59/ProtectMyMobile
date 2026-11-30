@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file.
 
 ## Release notes
 
+## [1.1.6] - 2026-11-30
+
+Fixes news article pages, which failed to load after a build tooling update. The same fault would also have stopped the weekly news import and the daily Freedom of Information monitor from running. The site now builds with the missing Node modules supplied, and the build fails if that problem comes back. No change to the content or design.
+
 ## [1.1.5] - 2026-11-30
 
 The emergency guide now notes that an iPhone running iOS 15 or later can still be located in Find My after a remote erase, and that a factory-reset Android is no longer available in Find Hub, with links to the official Apple and Google pages.
@@ -86,6 +90,7 @@ First recorded release of ProtectMyMobile — an independent UK mobile phone the
 
 ### Bug Fixes
 
+- Restore /news/<slug> and cron routes on the Worker build (v1.1.6) (#189)
 - Send news judgments without zstd compression (#179)
 - Show recorded opening hours in the directories (#176)
 - **security**: Bump astro to 7.4.13, fast-xml-parser to 5.12.1 and zod to 4.6.7 (#172)
@@ -2015,6 +2020,7 @@ Co-authored-by: factory-droid[bot] <138933559+factory-droid[bot]@users.noreply.g
 
 ### Documentation
 
+- Update changelog [skip ci]
 - Update changelog [skip ci]
 - Update changelog [skip ci]
 - Update changelog [skip ci]
