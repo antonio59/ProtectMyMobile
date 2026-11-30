@@ -1,7 +1,7 @@
 {
   "name": "protectmymobile-astro",
   "type": "module",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "scripts": {
     "dev": "wrangler types && astro dev",
     "start": "astro dev",
@@ -9,6 +9,7 @@
     "preview": "wrangler types && astro preview",
     "astro": "astro",
     "check": "wrangler types && astro check",
+    "test": "tsx --test src/lib/news/sanitize.test.ts",
     "convex": "npx convex",
     "convex:dev": "npx convex dev",
     "convex:deploy": "npx convex deploy",
@@ -106,6 +107,7 @@
     "@tailwindcss/vite": "^4.3.5",
     "@types/sanitize-html": "^2.16.2",
     "postcss": "^8.5.33",
+    "sharp": "^0.35.5",
     "stylelint": "^16.0.0",
     "stylelint-config-standard": "^37.0.0",
     "tsx": "^4.23.15",

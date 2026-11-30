@@ -45,6 +45,15 @@ the keyword heuristics below.
 - prevention_tip (protect, prevent, tip, safe)
 - other (fallback)
 
+**Body sanitisation:** before a post is stored, and again when it is rendered
+or served in `/rss.xml`, article text is cleaned by `src/lib/news/sanitize.ts`.
+That layer strips script/style/JSON-LD inner text, Jina Reader `Title:` /
+`URL Source:` headers, and leftover page JavaScript. Bodies that are only a
+headline, or that remain garbled after cleaning, are rejected at import and
+hidden on the article page. Generic labels such as "News Feed" or "Google News"
+are replaced with the outlet name taken from the RSS source, the title suffix,
+or the source hostname.
+
 ## Monitoring
 
 ### Health Check Endpoint

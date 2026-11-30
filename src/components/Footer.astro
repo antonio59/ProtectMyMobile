@@ -1,6 +1,7 @@
 ---
 import { Heart, Shield, Smartphone, ChevronRight, Mail } from "lucide-react";
 import { APP_VERSION, RELEASE_NOTES_URL } from "@/lib/version";
+import { X_HANDLE_AT, X_PROFILE_URL } from "@/lib/social";
 ---
 
 <footer class="bg-background border-t-[3px] border-foreground pt-8 sm:pt-12 pb-6" role="contentinfo">
@@ -171,6 +172,12 @@ import { APP_VERSION, RELEASE_NOTES_URL } from "@/lib/version";
             <a href="/contact-us" class="min-h-11 py-2 text-muted-foreground hover:text-foreground transition-colors duration-200 flex items-center text-sm md:text-base">
               <ChevronRight className="size-3 md:size-4 mr-1 text-primary shrink-0" aria-hidden="true" />
               Contact Us
+            </a>
+          </li>
+          <li>
+            <a href={X_PROFILE_URL} target="_blank" rel="noopener noreferrer" class="min-h-11 py-2 text-muted-foreground hover:text-foreground transition-colors duration-200 flex items-center text-sm md:text-base">
+              <ChevronRight className="size-3 md:size-4 mr-1 text-primary shrink-0" aria-hidden="true" />
+              {X_HANDLE_AT} on X
             </a>
           </li>
           <li>

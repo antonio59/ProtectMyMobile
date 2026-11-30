@@ -30,7 +30,7 @@ try {
     )
     .map((post) => ({
       ...post,
-      excerpt: sanitizeNewsExcerpt(post.excerpt, "UK phone theft coverage."),
+      excerpt: sanitizeNewsExcerpt(post.excerpt, "UK phone theft coverage.", post.title),
     }))
     .slice(0, 3);
 } catch (e: unknown) {

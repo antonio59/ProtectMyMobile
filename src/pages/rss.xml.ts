@@ -2,7 +2,7 @@ import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
 import { ConvexHttpClient } from 'convex/browser';
 import { api } from '../../convex/_generated/api';
-import { isUkPhoneTheftStory } from '../lib/news/geo';
+import { isUkPhoneTheftStory, sanitizeNewsExcerpt } from '../lib/news/geo';
 
 const convexUrl = import.meta.env.PUBLIC_CONVEX_URL || 'https://example.convex.cloud';
 
@@ -27,7 +27,7 @@ export async function GET(context: APIContext) {
       .map((post) => ({
         title: post.title,
         pubDate: new Date(post.publishedAt!),
-        description: post.excerpt,
+        description: sanitizeNewsExcerpt(post.excerpt, '', post.title),
         link: `/news/${post.slug}`,
       }));
   } catch {

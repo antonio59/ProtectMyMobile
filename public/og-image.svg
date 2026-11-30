@@ -26,13 +26,13 @@
   <text x="170" y="142" font-family="system-ui, -apple-system, sans-serif" font-size="19" fill="#C9C2B6" letter-spacing="2.6">UK PHONE THEFT PREVENTION &amp; RECOVERY</text>
 
   <!-- Headline -->
-  <text x="90" y="360" font-family="Georgia, 'Times New Roman', serif" font-size="62" font-weight="700" fill="#FAF8F5">A phone is stolen in London</text>
-  <text x="90" y="438" font-family="Georgia, 'Times New Roman', serif" font-size="62" font-weight="700" fill="#FAF8F5">every <tspan fill="#E0685F">seven minutes</tspan>.</text>
+  <text x="90" y="360" font-family="Georgia, 'Times New Roman', serif" font-size="62" font-weight="700" fill="#FAF8F5">Track the theft.</text>
+  <text x="90" y="438" font-family="Georgia, 'Times New Roman', serif" font-size="62" font-weight="700" fill="#FAF8F5"><tspan fill="#E0685F">Protect</tspan> your phone.</text>
 
   <!-- Red rule -->
   <rect x="90" y="478" width="120" height="5" fill="#C8322B" rx="2.5"/>
 
   <!-- Subline -->
   <text x="90" y="530" font-family="system-ui, -apple-system, sans-serif" font-size="24" fill="#E4DED4">Live police data · Prevention checklists · Step-by-step emergency guide</text>
-  <text x="90" y="580" font-family="system-ui, -apple-system, sans-serif" font-size="20" fill="#A39B8D">protectmymobile.xyz</text>
+  <text x="90" y="580" font-family="system-ui, -apple-system, sans-serif" font-size="20" fill="#A39B8D">protectmymobile.org</text>
 </svg>

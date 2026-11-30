@@ -18,11 +18,10 @@
   <text x="205" y="145" font-family="Georgia, 'Times New Roman', serif" font-size="56" font-weight="700" fill="#FAF8F5">ProtectMyMobile</text>
   <text x="205" y="192" font-family="system-ui, -apple-system, sans-serif" font-size="26" fill="#C9C2B6" letter-spacing="3.4">UK PHONE THEFT PREVENTION &amp; RECOVERY</text>
 
-  <text x="90" y="560" font-family="Georgia, 'Times New Roman', serif" font-size="92" font-weight="700" fill="#FAF8F5">A phone is stolen</text>
-  <text x="90" y="672" font-family="Georgia, 'Times New Roman', serif" font-size="92" font-weight="700" fill="#FAF8F5">in London every</text>
-  <text x="90" y="784" font-family="Georgia, 'Times New Roman', serif" font-size="92" font-weight="700" fill="#FAF8F5"><tspan fill="#E0685F">seven minutes</tspan>.</text>
+  <text x="90" y="600" font-family="Georgia, 'Times New Roman', serif" font-size="92" font-weight="700" fill="#FAF8F5">Track the theft.</text>
+  <text x="90" y="730" font-family="Georgia, 'Times New Roman', serif" font-size="92" font-weight="700" fill="#FAF8F5"><tspan fill="#E0685F">Protect</tspan> your phone.</text>
 
   <rect x="90" y="840" width="150" height="7" fill="#C8322B" rx="3.5"/>
   <text x="90" y="910" font-family="system-ui, -apple-system, sans-serif" font-size="32" fill="#E4DED4">Live police data · Prevention · Emergency guide</text>
-  <text x="90" y="965" font-family="system-ui, -apple-system, sans-serif" font-size="28" fill="#A39B8D">protectmymobile.xyz</text>
+  <text x="90" y="965" font-family="system-ui, -apple-system, sans-serif" font-size="28" fill="#A39B8D">protectmymobile.org</text>
 </svg>
