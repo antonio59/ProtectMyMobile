@@ -85,10 +85,10 @@ const MIN_UNIQUE_BODY_WORDS = 12;
 export function stripHtml(html: string): string {
   if (!html) return "";
   let text = html
-    .replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi, " ")
-    .replace(/<style\b[^>]*>[\s\S]*?<\/style\s*>/gi, " ")
-    .replace(/<noscript\b[^>]*>[\s\S]*?<\/noscript\s*>/gi, " ")
-    .replace(/<template\b[^>]*>[\s\S]*?<\/template\s*>/gi, " ");
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script\b[^>]*>/gi, " ")
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style\b[^>]*>/gi, " ")
+    .replace(/<noscript\b[^>]*>[\s\S]*?<\/noscript\b[^>]*>/gi, " ")
+    .replace(/<template\b[^>]*>[\s\S]*?<\/template\b[^>]*>/gi, " ");
   text = text.replace(/<[^>]+>/g, " ");
   for (const [entity, char] of Object.entries(HTML_ENTITIES)) {
     text = text.replace(new RegExp(entity, "g"), char);
