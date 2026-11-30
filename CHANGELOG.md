@@ -226,6 +226,9 @@ First recorded release of ProtectMyMobile — an independent UK mobile phone the
 
 ### Changes
 
+- Bump @types/react from 19.3.0 to 19.3.3 in the react group (#186)
+- Bump chart.js from 4.6.1 to 4.6.2 (#187)
+- Bump resend from 6.39.0 to 6.40.1 (#188)
 - Note locate-after-erase differences on the emergency guide (v1.1.5) (#185)
 
 An iPhone that was running iOS 15 or later can still be located in
@@ -2012,6 +2015,7 @@ Co-authored-by: factory-droid[bot] <138933559+factory-droid[bot]@users.noreply.g
 
 ### Documentation
 
+- Update changelog [skip ci]
 - Update changelog [skip ci]
 - Update changelog [skip ci]
 - Update changelog [skip ci]
