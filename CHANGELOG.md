@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file.
 
 ## Release notes
 
+## [1.1.4] - 2026-11-30
+
+The emergency guide no longer tells people to dial *#06# to find an IMEI after the phone is already gone. It points to the original box, the purchase receipt, the mobile account, the Apple Account device list, or Google Find My Device instead. The guide now includes the Stop Scams UK 159 bank-fraud number and British Transport Police's 61016 text service for thefts on the rail network.
+
 ## [1.1.3] - 2026-11-30
 
 The weekly news import is scheduled for Sunday 08:00 UTC with Cloudflare's `SUN` weekday, and the Worker dispatch map uses the same string. A previous `0 8 * * 7` expression was Saturday on Cloudflare Cron Triggers (where 1 is Sunday and 7 is Saturday), and a mismatched map key after the September Workers migration could skip the job entirely. The scheduled handler now logs when a trigger has no mapped jobs.
@@ -218,6 +222,51 @@ First recorded release of ProtectMyMobile — an independent UK mobile phone the
 
 ### Changes
 
+- Fix post-theft IMEI advice and add 159 and 61016 (v1.1.4) (#184)
+
+* Replace share image and clean syndicated news bodies (v1.1.2)
+
+The default OG image now uses the protectmymobile.org domain and the site
+tagline, rendered as a JPEG under 80 KB. twitter:site and the footer point
+at the verified @ProtectMyMob account.
+
+Syndicated article bodies, excerpts, and the RSS feed strip script, style,
+JSON-LD, and Jina Reader leftovers. Thin or garbled bodies are rejected at
+import and hidden at render. Generic "News Feed" labels are replaced with
+the real outlet, related links stay on-site, and "More Newss" is gone.
+
+* Schedule the weekly news import for Sunday on Cloudflare (v1.1.3)
+
+Cloudflare cron weekdays are 1 = Sunday through 7 = Saturday, so
+"0 8 * * 7" was Saturday, not Sunday. The wrangler trigger and the
+Worker CRON_JOBS key now both use "0 8 * * SUN", and a trigger with
+no mapped jobs is logged instead of failing silently.
+
+* Fix post-theft IMEI advice and add 159 and 61016 (v1.1.4)
+
+The emergency guide no longer tells victims to dial *#06# after the
+phone is gone. It points to the original box, the receipt, the mobile
+account, the Apple Account device list, or Google Find My Device.
+The banks step includes Stop Scams UK 159, and the police step
+surfaces British Transport Police 61016 for rail and Tube thefts.
+
+* Stop exporting the unused X_HANDLE constant
+
+Fallow flagged the unused export on PR CI. The visible handle and
+profile URL are still derived from the same verified username.
+
+* Tighten HTML tag stripping and drop a loose test regex
+
+Closing script/style/noscript/template tags now allow optional
+whitespace before the final bracket, and a test no longer uses an
+unanchored host regex. Both were flagged by CodeQL on the PR.
+
+* Allow messy closing tags when stripping script and style
+
+CodeQL still treated the previous closing-tag pattern as incomplete
+HTML filtering, and flagged a test that looked for a hostname with
+includes(). Closing tags now allow any characters up to the bracket,
+and the test relies on the Jina header assertions instead.
 - Schedule the weekly news import for Sunday on Cloudflare (v1.1.3) (#183)
 
 * Replace share image and clean syndicated news bodies (v1.1.2)
@@ -1954,6 +2003,7 @@ Co-authored-by: factory-droid[bot] <138933559+factory-droid[bot]@users.noreply.g
 
 ### Documentation
 
+- Update changelog [skip ci]
 - Update changelog [skip ci]
 - Update changelog [skip ci]
 - Update changelog [skip ci]
