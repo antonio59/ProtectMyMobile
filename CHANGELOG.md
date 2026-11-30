@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file.
 
 ## Release notes
 
+## [1.1.3] - 2026-11-30
+
+The weekly news import is scheduled for Sunday 08:00 UTC with Cloudflare's `SUN` weekday, and the Worker dispatch map uses the same string. A previous `0 8 * * 7` expression was Saturday on Cloudflare Cron Triggers (where 1 is Sunday and 7 is Saturday), and a mismatched map key after the September Workers migration could skip the job entirely. The scheduled handler now logs when a trigger has no mapped jobs.
+
 ## [1.1.2] - 2026-11-30
 
 Replaced the default share image so it shows protectmymobile.org and the site tagline instead of the old .xyz domain, and compressed it to a lightweight JPEG. Added the verified @ProtectMyMob handle as twitter:site and a footer link to the X profile. Syndicated news bodies, excerpts, and the RSS feed now strip script, style, JSON-LD, and Jina Reader leftovers; thin or garbled bodies are hidden or rejected at import; outlet names are recovered when a post was stored as "News Feed"; related-story links stay on-site; and the "More Newss" heading typo is gone.
@@ -214,6 +218,43 @@ First recorded release of ProtectMyMobile — an independent UK mobile phone the
 
 ### Changes
 
+- Schedule the weekly news import for Sunday on Cloudflare (v1.1.3) (#183)
+
+* Replace share image and clean syndicated news bodies (v1.1.2)
+
+The default OG image now uses the protectmymobile.org domain and the site
+tagline, rendered as a JPEG under 80 KB. twitter:site and the footer point
+at the verified @ProtectMyMob account.
+
+Syndicated article bodies, excerpts, and the RSS feed strip script, style,
+JSON-LD, and Jina Reader leftovers. Thin or garbled bodies are rejected at
+import and hidden at render. Generic "News Feed" labels are replaced with
+the real outlet, related links stay on-site, and "More Newss" is gone.
+
+* Schedule the weekly news import for Sunday on Cloudflare (v1.1.3)
+
+Cloudflare cron weekdays are 1 = Sunday through 7 = Saturday, so
+"0 8 * * 7" was Saturday, not Sunday. The wrangler trigger and the
+Worker CRON_JOBS key now both use "0 8 * * SUN", and a trigger with
+no mapped jobs is logged instead of failing silently.
+
+* Stop exporting the unused X_HANDLE constant
+
+Fallow flagged the unused export on PR CI. The visible handle and
+profile URL are still derived from the same verified username.
+
+* Tighten HTML tag stripping and drop a loose test regex
+
+Closing script/style/noscript/template tags now allow optional
+whitespace before the final bracket, and a test no longer uses an
+unanchored host regex. Both were flagged by CodeQL on the PR.
+
+* Allow messy closing tags when stripping script and style
+
+CodeQL still treated the previous closing-tag pattern as incomplete
+HTML filtering, and flagged a test that looked for a hostname with
+includes(). Closing tags now allow any characters up to the bracket,
+and the test relies on the Jina header assertions instead.
 - Replace share image and clean syndicated news bodies (v1.1.2) (#182)
 
 * Replace share image and clean syndicated news bodies (v1.1.2)
@@ -1913,6 +1954,7 @@ Co-authored-by: factory-droid[bot] <138933559+factory-droid[bot]@users.noreply.g
 
 ### Documentation
 
+- Update changelog [skip ci]
 - Update changelog [skip ci]
 - Update changelog [skip ci]
 - Update changelog [skip ci]
