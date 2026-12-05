@@ -9,6 +9,7 @@
 - Remove synthetic seed records: `npx tsx scripts/delete-seed-data.ts` (dry-run; add `--apply`, needs `PUBLIC_CONVEX_URL` + `CONVEX_ADMIN_TOKEN`/`CRON_SECRET`)
 - Check the Worker bundle for unresolved Node builtin `require()` calls: `node scripts/check-worker-bundle.mjs` (runs automatically at the end of `pnpm run build`)
 - Runtime smoke test of the article and cron routes in workerd: `pnpm run smoke:worker` (build first)
+- Admin session JWT on workerd: `node scripts/check-admin-jwt-workerd.mjs` (also runs from `pnpm test`)
 - Uses `@resvg/resvg-js` and `sharp`; ensure deps installed (`pnpm install`).
 
 ## Patterns & Conventions
@@ -18,6 +19,7 @@
 ## Touch Points
 - `scripts/convert-og-image.mjs`
 - `scripts/check-worker-bundle.mjs`, `scripts/smoke-article-route.mjs` — guard against the v1.1.5 `/news/<slug>` 500 (see `astro.config.mjs`)
+- `scripts/check-admin-jwt-workerd.mjs` — sign and verify an admin JWT inside workerd
 - `scripts/verify-statistics.ts` — recompute published figures from Convex; exits non-zero on drift
 - `scripts/delete-seed-data.ts` — one-off removal of `Met Police 2024`/`Home Office Est.` sources (already run in prod)
 

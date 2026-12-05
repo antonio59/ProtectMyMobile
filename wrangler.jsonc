@@ -37,7 +37,8 @@
   },
 
   // Secrets (set via `pnpm wrangler secret put <NAME>` or .dev.vars locally):
-  //   CRON_SECRET, ADMIN_PASSWORD, ADMIN_JWT_SECRET, CONVEX_ADMIN_TOKEN,
+  //   CRON_SECRET, ADMIN_PASSWORD, ADMIN_JWT_SECRET (HS256 admin sessions;
+  //   32+ bytes, openssl rand -base64 32), CONVEX_ADMIN_TOKEN,
   //   RESEND_API_KEY, BUILD_HOOK_URL (optional rebuild trigger after news
   //   fetches), ADMIN_SESSION_VERSION (optional — bump to log out all admins)
 

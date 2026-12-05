@@ -1,50 +1,6 @@
 import { defineMiddleware } from 'astro:middleware';
+import { signAdminJwt, verifyAdminJwt } from './lib/admin-jwt';
 import { checkRateLimit, getClientIp, getEnv, getSecret } from './lib/security';
-
-// JWT implementation using Web Crypto API (stateless, works on serverless)
-async function importKey(secret: string) {
-  return crypto.subtle.importKey(
-    'raw',
-    new TextEncoder().encode(secret),
-    { name: 'HMAC', hash: 'SHA-256' },
-    false,
-    ['sign', 'verify']
-  );
-}
-
-async function signJWT(payload: object, secret: string): Promise<string> {
-  const key = await importKey(secret);
-  const header = btoa(JSON.stringify({ alg: 'HS256', typ: 'JWT' }));
-  const body = btoa(JSON.stringify(payload));
-  const signature = await crypto.subtle.sign(
-    'HMAC',
-    key,
-    new TextEncoder().encode(`${header}.${body}`)
-  );
-  const sigBase64 = btoa(String.fromCharCode(...new Uint8Array(signature)));
-  return `${header}.${body}.${sigBase64}`;
-}
-
-async function verifyJWT(token: string, secret: string): Promise<any | null> {
-  const [header, body, sig] = token.split('.');
-  if (!header || !body || !sig) return null;
-  try {
-    const key = await importKey(secret);
-    const valid = await crypto.subtle.verify(
-      'HMAC',
-      key,
-      Uint8Array.from(atob(sig.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0)),
-      new TextEncoder().encode(`${header}.${body}`)
-    );
-    if (!valid) return null;
-    const payload = JSON.parse(atob(body));
-    // Tokens must carry a numeric, unexpired `exp` claim
-    if (typeof payload?.exp !== 'number' || payload.exp <= Date.now()) return null;
-    return payload;
-  } catch {
-    return null;
-  }
-}
 
 // Constant-time string comparison to avoid leaking password bytes via timing
 async function timingSafeEqual(a: string, b: string): Promise<boolean> {
@@ -77,7 +33,7 @@ export async function verifyAdminSession(cookies: CookieJar, locals: unknown): P
   const token = cookies.get('admin_auth')?.value;
   const jwtSecret = getSecret(locals, 'ADMIN_JWT_SECRET');
   if (!token || !jwtSecret) return false;
-  const payload = await verifyJWT(token, jwtSecret);
+  const payload = await verifyAdminJwt(token, jwtSecret);
   return !!payload && payload.ver === sessionVersion(locals);
 }
 
@@ -116,10 +72,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
       // Clear any stale legacy cookie before setting the new one
       context.cookies.delete('admin_auth', { path: '/admin' });
 
-      const token = await signJWT(
-        { exp: Date.now() + 24 * 60 * 60 * 1000, ver: sessionVersion(context.locals) },
-        jwtSecret
-      );
+      const token = await signAdminJwt(jwtSecret, sessionVersion(context.locals));
 
       context.cookies.set('admin_auth', token, {
         path: '/',

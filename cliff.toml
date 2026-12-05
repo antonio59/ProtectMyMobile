@@ -9,6 +9,10 @@ All notable changes to this project are documented in this file.
 
 ## Release notes
 
+## [1.1.7] - 2026-12-05
+
+Admin sign-in cookies are now standard signed tokens (HS256, with an issued-at time and an expiry) instead of a custom encoder. The admin password, the `ADMIN_JWT_SECRET` name, and the cookie flags are unchanged. Sessions from before this release stop working, so sign in again after deploy.
+
 ## [1.1.6] - 2026-11-30
 
 Fixes news article pages, which failed to load after a build tooling update. The same fault would also have stopped the weekly news import and the daily Freedom of Information monitor from running. The site now builds with the missing Node modules supplied, and the build fails if that problem comes back. No change to the content or design.
