@@ -50,15 +50,26 @@ describe("admin session JWT", () => {
   it("rejects a tampered token", async () => {
     const token = await signAdminJwt(SECRET, "1");
     const [header, payload, signature] = token.split(".");
-    const claims = JSON.parse(Buffer.from(payload, "base64url").toString("utf8"));
-    claims.ver = "2";
-    const tamperedPayload = Buffer.from(JSON.stringify(claims)).toString("base64url");
 
+    // Flip a decoded byte, then re-encode. Changing the last base64url
+    // character of a 32-byte HMAC can land in unused bits and leave the
+    // signature bytes identical, so verification would still succeed.
+    const payloadBytes = Buffer.from(payload, "base64url");
+    const changedPayload = Buffer.from(payloadBytes);
+    changedPayload[0] ^= 0xff;
+    assert.notEqual(changedPayload[0], payloadBytes[0]);
+    const tamperedPayload = changedPayload.toString("base64url");
+    assert.notDeepEqual(Buffer.from(tamperedPayload, "base64url"), payloadBytes);
     assert.equal(await verifyAdminJwt(`${header}.${tamperedPayload}.${signature}`, SECRET), null);
 
-    const flipped = signature.slice(0, -1) + (signature.endsWith("a") ? "b" : "a");
-    assert.notEqual(flipped, signature);
-    assert.equal(await verifyAdminJwt(`${header}.${payload}.${flipped}`, SECRET), null);
+    const signatureBytes = Buffer.from(signature, "base64url");
+    const changedSignature = Buffer.from(signatureBytes);
+    changedSignature[0] ^= 0xff;
+    assert.notEqual(changedSignature[0], signatureBytes[0]);
+    const tamperedSignature = changedSignature.toString("base64url");
+    assert.notDeepEqual(Buffer.from(tamperedSignature, "base64url"), signatureBytes);
+    assert.equal(await verifyAdminJwt(`${header}.${payload}.${tamperedSignature}`, SECRET), null);
+
     assert.equal(await verifyAdminJwt(token, `${SECRET}-other`), null);
   });
 
