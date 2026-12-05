@@ -177,6 +177,8 @@ The project is deployed as a **Cloudflare Worker** (`@astrojs/cloudflare` adapte
 3. Deploy: `pnpm run deploy` (runs `wrangler deploy`)
 4. Deploy Convex to production: `npx convex deploy --prod`
 
+`ADMIN_JWT_SECRET` signs the `admin_auth` session cookie with HS256 (`jose` on the Worker). Use at least 32 bytes (`openssl rand -base64 32`). The cookie stays `HttpOnly`, `Secure` in production, and `SameSite=Strict`. Changing how those tokens are signed signs every admin out; sign in again. Rotating `ADMIN_JWT_SECRET` or bumping `ADMIN_SESSION_VERSION` does the same.
+
 Non-secret env vars live in `wrangler.jsonc` under `vars`. For local preview of
 the Worker runtime, use `pnpm run preview` (after `pnpm run build`) and put
 secrets in `.dev.vars` (gitignored).
