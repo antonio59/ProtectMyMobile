@@ -197,6 +197,7 @@ First recorded release of ProtectMyMobile — an independent UK mobile phone the
 
 ### CI/CD
 
+- Bump google/osv-scanner-action from 2.7.0 to 2.7.1 (#190)
 - Regenerate changelog when the update job races main (#163)
 - Bump google/osv-scanner-action from 2.6.0 to 2.7.0 (#156)
 - Bump google/osv-scanner-action from 2.5.1 to 2.6.0 (#133)
@@ -231,6 +232,7 @@ First recorded release of ProtectMyMobile — an independent UK mobile phone the
 
 ### Changes
 
+- Bump postcss from 8.5.33 to 8.5.34 in the tailwind group (#193)
 - Bump convex from 1.51.0 to 1.51.1 in the convex group (#194)
 - Bump tailwind-merge from 3.7.1 to 3.7.3 (#196)
 - Bump resend from 6.40.1 to 6.41.0 (#197)
@@ -2023,6 +2025,7 @@ Co-authored-by: factory-droid[bot] <138933559+factory-droid[bot]@users.noreply.g
 
 ### Documentation
 
+- Update changelog [skip ci]
 - Update changelog [skip ci]
 - Update changelog [skip ci]
 - Update changelog [skip ci]
