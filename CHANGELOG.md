@@ -231,6 +231,9 @@ First recorded release of ProtectMyMobile — an independent UK mobile phone the
 
 ### Changes
 
+- Bump convex from 1.51.0 to 1.51.1 in the convex group (#194)
+- Bump tailwind-merge from 3.7.1 to 3.7.3 (#196)
+- Bump resend from 6.40.1 to 6.41.0 (#197)
 - Bump @types/react from 19.3.0 to 19.3.3 in the react group (#186)
 - Bump chart.js from 4.6.1 to 4.6.2 (#187)
 - Bump resend from 6.39.0 to 6.40.1 (#188)
@@ -2020,6 +2023,7 @@ Co-authored-by: factory-droid[bot] <138933559+factory-droid[bot]@users.noreply.g
 
 ### Documentation
 
+- Update changelog [skip ci]
 - Update changelog [skip ci]
 - Update changelog [skip ci]
 - Update changelog [skip ci]
