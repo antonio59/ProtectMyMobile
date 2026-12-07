@@ -2048,6 +2048,7 @@ Co-authored-by: factory-droid[bot] <138933559+factory-droid[bot]@users.noreply.g
 - Update changelog [skip ci]
 - Update changelog [skip ci]
 - Update changelog [skip ci]
+- Update changelog [skip ci]
 - **release**: Versioning from package.json, release notes and version in the app (#170)
 - Update changelog [skip ci]
 - Update changelog [skip ci]
