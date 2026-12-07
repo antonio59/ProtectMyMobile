@@ -27,6 +27,11 @@ export interface SafetySlideSet {
   prevention: string[];
   /** ISO date the set was published, used to order it in the feed */
   published: string;
+  /**
+   * Alt text for individual slides, keyed by 1-based slide number.
+   * Used when the picture and the default "slide N of M" label are not enough.
+   */
+  slideAlts?: Record<number, string>;
 }
 
 export const safetySlideSets: SafetySlideSet[] = [
@@ -49,6 +54,10 @@ export const safetySlideSets: SafetySlideSet[] = [
       'Record your IMEI now, while you still have the phone: dial *#06# and save the number somewhere that is not on the phone.',
     ],
     published: '2026-05-12',
+    slideAlts: {
+      2: 'Moped phone-snatch safety, slide 2 of 6. The rider drives while the pillion passenger reaches out and takes the phone from the kerb side as the bike draws level, then they speed off.',
+      4: 'Moped phone-snatch safety, slide 4 of 6. Walk on the building side of the pavement and keep the phone in the hand furthest from the road. Also angle the screen inward, stand back from traffic, and avoid loose straps.',
+    },
   },
   {
     id: 'street-safety',

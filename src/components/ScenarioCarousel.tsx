@@ -6,9 +6,11 @@ interface Props {
   title: string;
   summary?: string;
   scenarioId?: string;
+  /** 1-based slide number → alt text */
+  slideAlts?: Record<number, string>;
 }
 
-export function ScenarioCarousel({ images, title, summary, scenarioId }: Props) {
+export function ScenarioCarousel({ images, title, summary, scenarioId, slideAlts }: Props) {
   const trackRef = useRef<HTMLDivElement | null>(null);
   const [showShareMenu, setShowShareMenu] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -92,7 +94,10 @@ export function ScenarioCarousel({ images, title, summary, scenarioId }: Props) 
               <div className="min-w-0 flex-[0_0_100%] snap-center" key={src}>
                 <img
                   src={src}
-                  alt={`${title}, slide ${idx + 1} of ${images.length}`}
+                  alt={
+                    slideAlts?.[idx + 1] ??
+                    `${title}, slide ${idx + 1} of ${images.length}`
+                  }
                   width={2880}
                   height={1620}
                   className="w-full aspect-[16/9] h-auto object-contain bg-neutral"
