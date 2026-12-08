@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file.
 
 ## Release notes
 
+## [1.1.7] - 2026-12-07
+
+The moped phone-snatch slides now follow the page. The grab is described as a rider driving while a pillion passenger takes the phone from the kerb side, and the two-handed grip habit is replaced by walking on the building side of the pavement with the phone in the hand furthest from the road. The grab drawings still show a single rider, and the building-side card still uses the old two-hands icon, until new artwork is drawn in the same style.
+
 ## [1.1.6] - 2026-11-30
 
 Fixes news article pages, which failed to load after a build tooling update. The same fault would also have stopped the weekly news import and the daily Freedom of Information monitor from running. The site now builds with the missing Node modules supplied, and the build fails if that problem comes back. No change to the content or design.
@@ -90,6 +94,7 @@ First recorded release of ProtectMyMobile — an independent UK mobile phone the
 
 ### Bug Fixes
 
+- Align moped snatch slides with the pair and building-side advice (#198)
 - Restore /news/<slug> and cron routes on the Worker build (v1.1.6) (#189)
 - Send news judgments without zstd compression (#179)
 - Show recorded opening hours in the directories (#176)
@@ -2025,6 +2030,7 @@ Co-authored-by: factory-droid[bot] <138933559+factory-droid[bot]@users.noreply.g
 
 ### Documentation
 
+- Update changelog [skip ci]
 - Update changelog [skip ci]
 - Update changelog [skip ci]
 - Update changelog [skip ci]
