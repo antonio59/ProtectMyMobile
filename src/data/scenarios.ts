@@ -55,6 +55,7 @@ export const safetySlideSets: SafetySlideSet[] = [
     ],
     published: '2026-05-12',
     slideAlts: {
+      1: 'Moped phone-snatch safety, slide 1 of 6. A pedestrian looks down at a phone beside the road while a rider and a pillion passenger approach on a moped, the pillion reaching toward the phone.',
       2: 'Moped phone-snatch safety, slide 2 of 6. The rider drives while the pillion passenger reaches out and takes the phone from the kerb side as the bike draws level, then they speed off.',
       4: 'Moped phone-snatch safety, slide 4 of 6. Walk on the building side of the pavement and keep the phone in the hand furthest from the road. Also angle the screen inward, stand back from traffic, and avoid loose straps.',
     },
