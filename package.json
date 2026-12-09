@@ -27,8 +27,8 @@
     "pins:generate": "tsx scripts/generate-pins.ts"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^14.4.9",
-    "@astrojs/rss": "^4.0.19",
+    "@astrojs/cloudflare": "^14.4.10",
+    "@astrojs/rss": "^4.0.20",
     "@fontsource-variable/archivo": "^5.3.0",
     "@fontsource-variable/newsreader": "^5.3.0",
     "@nanostores/react": "^1.1.0",
@@ -37,7 +37,7 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@typesafe-ai/sdk": "0.7.0",
-    "astro": "^7.4.13",
+    "astro": "^7.4.14",
     "chart.js": "^4.6.2",
     "clsx": "^2.1.1",
     "convex": "^1.51.1",
