@@ -33,7 +33,11 @@ overrides:
   browserslist: ^4.28.9
   # GHSA-rj75-hqrm-r3gf: every 6.x release is vulnerable, including
   # @tailwindcss/typography's exact 6.0.10. 7.1.6 is the patched line.
-  postcss-selector-parser: ^7.1.6
+  # GHSA-67xj-gfww-g738: 7.x below 7.1.8 is still vulnerable.
+  postcss-selector-parser: ^7.1.8
+  # GHSA-42h4-gpjh-8xhf and related: htmlparser2's 4.x line is patched in 4.1.0.
+  # css-select still requests 3.x; do not force that major bump.
+  'domutils@4': ^4.1.0
   # GHSA-68fv-2mgg-jv7q: source-map-js through 1.2.1. Parents request ^1.2.1.
   source-map-js: ^1.2.2
   colord: ^2.10.0
